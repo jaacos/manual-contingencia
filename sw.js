@@ -1,6 +1,6 @@
 // IMPORTANTE: cada vez que cambies index.html, sube este número (v1 -> v2 -> v3...)
 // o los móviles seguirán mostrando la versión guardada antigua.
-const CACHE = 'contingencia-v9';
+const CACHE = 'contingencia-v10';
 const ARCHIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
