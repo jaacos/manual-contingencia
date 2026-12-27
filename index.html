@@ -67,6 +67,28 @@ small,.nota{display:block;font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .hs td{height:26px}
 .bloque h2{font-size:1.15rem;text-transform:uppercase;color:var(--accent);letter-spacing:.5px}
 .bloque p{margin:4px 0 0;color:var(--muted)}
+nav.rapido{margin:0 0 16px;padding:12px;border:2px solid var(--danger);border-radius:8px;background:var(--danger-bg)}
+nav.rapido h2{font-size:1rem;text-transform:uppercase;color:var(--danger);margin-bottom:8px}
+nav.rapido div{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+nav.rapido a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px;background:var(--card);border:1px solid var(--danger);border-radius:6px;color:var(--text);font-weight:700;font-size:.92rem;text-decoration:none}
+nav.rapido p{margin:10px 0 0}
+nav.indice{display:block}
+nav.indice details{border:1px solid var(--border);border-radius:6px;margin-bottom:6px;background:var(--card)}
+nav.indice summary{min-height:44px;padding:11px 12px;font-weight:700;cursor:pointer}
+nav.indice details a{display:block;border:0;border-top:1px solid var(--border);border-radius:0;background:none;padding:12px;font-size:.92rem;min-height:44px}
+h3[id]{scroll-margin-top:12px}
+@media screen and (max-width:640px){
+  .ap,.ap tbody,.ap tr,.ap td{display:block;width:100%}
+  .ap tr:first-child{display:none}
+  .ap tr{border:1px solid var(--border);border-radius:6px;margin-bottom:10px;overflow:hidden}
+  .ap td{border:0;border-top:1px solid var(--border);padding:8px 10px;font-size:.92rem}
+  .ap td:first-child{border-top:0;background:var(--card2);font-weight:700}
+  .ap td:not(:first-child)::before{content:attr(data-l);display:block;font-size:.76rem;font-weight:700;color:var(--accent)}
+}
+#nres{font-size:.9rem;margin:8px 0 0}
+#arriba{position:fixed;right:14px;bottom:14px;z-index:5;min-height:48px;padding:0 16px;display:flex;align-items:center;background:var(--accent);color:#000;font-weight:800;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+:root[data-theme="light"] .ficha-id,:root[data-theme="light"] button:not(.sec),:root[data-theme="light"] #arriba{color:#fff}
+:target{outline:3px solid var(--accent)}
 ul.check{list-style:none;padding-left:2px}
 ul.check li{display:flex;gap:8px;align-items:flex-start}
 ul.check input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)}
@@ -78,7 +100,8 @@ footer li{margin-bottom:3px}
   @page{size:A5 portrait;margin:11mm 9mm 11mm 17mm}
   :root,:root[data-theme="light"]{--bg:#fff;--card:#fff;--card2:#eee;--text:#000;--muted:#333;--accent:#000;--accent-bg:#eee;--danger:#000;--danger-bg:#fff;--border:#000}
   body{background:#fff;color:#000;padding:0;font-size:8.8pt;max-width:none}
-  .no-print,.controls,nav.indice,.calc{display:none!important}
+  .no-print,.controls,nav.indice,.calc,#arriba{display:none!important}
+  :target{outline:0}
   header{border-bottom:2px solid #000;margin-bottom:8px}
   .intro{border:1px solid #000;break-after:page}
   .ficha{border:2px solid #000;border-radius:0;padding:8px;margin:0;break-before:page}
@@ -114,62 +137,28 @@ footer li{margin-bottom:3px}
 </head>
 <body>
 
-<header>
+<header id="inicio">
   <h1>Manual Operativo de Contingencia · Tenerife</h1>
-  <div class="sub">B1 · Primeras 72 h · B2 · Salud, higiene y fuego · B3 · Alimentación · B4 · Evacuación y seguridad · B5 · Salud familiar · B6 · Atención avanzada · B7 · Reparaciones · v7.0 (octubre 2026)</div>
+  <div class="sub">Enciclopedia de consulta · 7 bloques · v8.0 · Revisión de datos: 27 de diciembre de 2026</div>
   <div class="controls">
     <input type="search" id="buscar" placeholder="Buscar: lejía, depósito, cubo, PMR, ceniza…" aria-label="Buscar en el manual">
     <button onclick="window.print()">Imprimir A5 / PDF</button>
     <button class="sec" id="tema">Modo claro</button>
   </div>
+<p id="nres" class="no-print" role="status"></p>
 </header>
 
+<nav class="rapido no-print" aria-label="Emergencia ahora"><h2>Emergencia ahora</h2><div><a href="#RCP">No respira / RCP</a><a href="#ATR">Atragantamiento</a><a href="#HEM">Hemorragia</a><a href="#QUE">Quemadura</a><a href="#B5-F04">Pecho, ictus, tóxico</a><a href="#B4-F06">Fuego / CO</a><a href="#F01">Apagón</a><a href="#F09">Inundación</a><a href="#F11">Volcán</a><a href="#B5-F03">Nube tóxica</a><a href="#F10">Sismo / tsunami</a><a href="#B4-F02">Evacuar</a></div><p>Peligro para la vida: <b>1-1-2</b>. Toxicología: <b>91 562 04 20</b>.</p></nav>
+
 <nav class="indice" aria-label="Índice">
-  <a href="#F01"><b>01</b> Apagón T+0</a>
-  <a href="#F02"><b>02</b> Agua en casa</a>
-  <a href="#F03"><b>03</b> Potabilizar</a>
-  <a href="#F04"><b>04</b> Agua exterior</a>
-  <a href="#F05"><b>05</b> Saneamiento</a>
-  <a href="#F06"><b>06</b> Energía</a>
-  <a href="#F07"><b>07</b> Comunicaciones</a>
-  <a href="#F08"><b>08</b> Ceniza / humo</a>
-  <a href="#F09"><b>09</b> Avenidas</a>
-  <a href="#F10"><b>10</b> Sismo / tsunami / calor</a>
-  <a href="#HOJA"><b>H</b> Hoja familiar</a>
-  <a href="#B2-F01"><b>2·01</b> Botiquín</a>
-  <a href="#B2-F02"><b>2·02</b> Soluciones</a>
-  <a href="#B2-F03"><b>2·03</b> Heridas</a>
-  <a href="#B2-F04"><b>2·04</b> Esterilizar</a>
-  <a href="#B2-F05"><b>2·05</b> Higiene / jabón</a>
-  <a href="#B2-F06"><b>2·06</b> Fuego / cocina</a>
-  <a href="#B3-F01"><b>3·01</b> Despensa</a>
-  <a href="#B3-F02"><b>3·02</b> Conservar sin frío</a>
-  <a href="#B3-F03"><b>3·03</b> Silvestres y costa</a>
-  <a href="#B3-F04"><b>3·04</b> Huerto</a>
-  <a href="#B4-F01"><b>4·01</b> Mochilas</a>
-  <a href="#B4-F02"><b>4·02</b> Evacuar o quedarse</a>
-  <a href="#B4-F03"><b>4·03</b> Seguridad del hogar</a>
-  <a href="#B4-F04"><b>4·04</b> Niños y personas a cargo</a>
-  <a href="#B4-F05"><b>4·05</b> Mantenimiento</a>
-  <a href="#B5-F01"><b>5·01</b> Primeros auxilios</a>
-  <a href="#B5-F02"><b>5·02</b> Contagio en casa</a>
-  <a href="#B5-F03"><b>5·03</b> Nube tóxica</a>
-  <a href="#B6-F01"><b>6·01</b> Atención prolongada</a>
-  <a href="#B6-F02"><b>6·02</b> MARCH</a>
-  <a href="#B6-F03"><b>6·03</b> Fluidos</a>
-  <a href="#B6-F04"><b>6·04</b> TCE</a>
-  <a href="#B6-F05"><b>6·05</b> Ortopedia</a>
-  <a href="#B6-F06"><b>6·06</b> Infección</a>
-  <a href="#B6-F07"><b>6·07</b> Fármacos</a>
-  <a href="#B6-F08"><b>6·08</b> Material</a>
-  <a href="#B6-F09"><b>6·09</b> IMV / legal</a>
-  <a href="#B6-HOJA"><b>6·H</b> Hoja de seguimiento</a>
-  <a href="#B7-F01"><b>7·01</b> Kit y adhesivos</a>
-  <a href="#B7-F02"><b>7·02</b> Fontanería</a>
-  <a href="#B7-F03"><b>7·03</b> Electricidad</a>
-  <a href="#B7-F04"><b>7·04</b> Cristales, goteras, puertas</a>
-  <a href="#B7-F05"><b>7·05</b> Coche y bici</a>
-  <a href="#B7-F06"><b>7·06</b> Ropa y equipo</a>
+  <details><summary>1 · Primeras 72 h</summary><a href="#F01">Protocolo T+0: apagón insular</a><a href="#F02">Reserva de agua en casa: depósito, termo y cisternas</a><a href="#F03">Potabilización: clarificar y desinfectar</a><a href="#F04">Captación exterior en Tenerife</a><a href="#F05">Saneamiento sin agua corriente</a><a href="#F06">Energía: con y sin estación de batería</a><a href="#F07">Comunicaciones e información</a><a href="#F08">Ceniza volcánica, humo de incendio y calima</a><a href="#F09">Lluvias torrenciales y avenidas</a><a href="#F10">Sismo, tsunami y calor extremo</a><a href="#F11">Erupción volcánica en Tenerife</a><a href="#HOJA">Hoja familiar (rellenar a mano)</a></details>
+  <details><summary>2 · Salud, higiene y fuego</summary><a href="#B2-F01">Botiquín y farmacia de contingencia</a><a href="#B2-F02">Soluciones caseras: suero oral, irrigación, Dakin y alcohol</a><a href="#B2-F03">Heridas y quemaduras con recursos limitados</a><a href="#B2-F04">Esterilización con olla a presión</a><a href="#B2-F05">Higiene y jabón: almacenar y fabricar</a><a href="#B2-F06">Fuego, ignición y cocina eficiente</a></details>
+  <details><summary>3 · Alimentación</summary><a href="#B3-F01">Despensa estratégica</a><a href="#B3-F02">Conservar alimentos sin frío</a><a href="#B3-F03">Alimentos silvestres y de costa en Tenerife</a><a href="#B3-F04">Huerto de crisis en terraza y macetas</a></details>
+  <details><summary>4 · Evacuación y seguridad</summary><a href="#B4-F01">Mochilas de evacuación (72 h)</a><a href="#B4-F02">Evacuar o quedarse</a><a href="#B4-F03">Seguridad del hogar con poco presupuesto</a><a href="#B4-F04">Niños y personas a cargo</a><a href="#B4-F05">Mantenimiento del plan</a><a href="#B4-F06">Incendio en casa y monóxido de carbono</a></details>
+  <details><summary>5 · Salud familiar</summary><a href="#B5-F01">Primeros auxilios esenciales</a><a href="#B5-F02">Enfermo contagioso en casa</a><a href="#B5-F03">Nube tóxica y gases (accidente químico o volcánico)</a><a href="#B5-F04">Urgencias médicas: reconocer y actuar</a><a href="#B5-F05">Parto inminente sin asistencia</a></details>
+  <details><summary>6 · Atención avanzada (sanitarios)</summary><a href="#B6-F01">Principios de atención prolongada</a><a href="#B6-F02">MARCH con material limitado</a><a href="#B6-F03">Shock, fluidos y rehidratación sin hospital</a><a href="#B6-F04">TCE y deterioro neurológico</a><a href="#B6-F05">Fracturas, luxaciones y síndrome compartimental</a><a href="#B6-F06">Infección y sepsis sin hospital</a><a href="#B6-F07">Farmacología de referencia</a><a href="#B6-F08">Material avanzado para casa</a><a href="#B6-F09">Múltiples víctimas en el barrio, fallecidos y marco legal</a><a href="#B6-HOJA">Hoja de seguimiento de paciente (imprimir varias)</a></details>
+  <details><summary>7 · Reparaciones</summary><a href="#B7-F01">Kit de herramientas y guía de adhesivos</a><a href="#B7-F02">Agua y fontanería</a><a href="#B7-F03">Electricidad doméstica segura y pequeños aparatos</a><a href="#B7-F04">Cristales rotos, goteras, puertas y cerraduras</a><a href="#B7-F05">Coche y bicicleta</a><a href="#B7-F06">Ropa, calzado y equipo</a></details>
+  <details><summary>Registro de verificación</summary><a href="#REG">Datos críticos, fuente y estado</a></details>
 </nav>
 
 <section class="intro">
@@ -177,12 +166,12 @@ footer li{margin-bottom:3px}
   <ol>
     <li>Ante cualquier corte general: <b>Ficha 01</b> y después <b>02</b>. Son las que más se usan.</li>
     <li>Las fichas 03 a 05 son para cuando el corte supera las 24-48 h.</li>
-    <li>Las fichas 08 a 10 son para eventos concretos. Léelas <b>antes</b> de necesitarlas.</li>
+    <li>Las fichas 08 a 11 son para eventos concretos. Léelas <b>antes</b> de necesitarlas.</li>
     <li>Rellena a mano la <b>Hoja familiar</b> después de imprimir. Ese dato no debe vivir solo en el móvil.</li>
     <li><b>Bloque 2</b> (salud, higiene y fuego): para cuando los suministros no se reponen en días o semanas. Las fórmulas están pensadas para que las prepare un adulto con calma, no con prisa.</li>
     <li><b>Bloque 3</b> (alimentación): la despensa se prepara hoy. Lo silvestre y el huerto son complementos, no un plan de sustento.</li>
     <li><b>Bloque 4</b> (evacuación y seguridad): las casillas de las listas se pueden marcar en el móvil y se recuerdan en ese dispositivo. En papel, márcalas a lápiz.</li>
-    <li><b>Bloque 5</b> (salud familiar): pensado para que lo use cualquiera de la casa cuando vosotros no estáis.</li>
+    <li><b>Bloque 5</b> (salud familiar): pensado para que lo use cualquiera de la casa en ausencia de profesionales.</li>
     <li><b>Bloque 6</b> (atención avanzada): <b>uso exclusivo de profesionales sanitarios</b> con formación en emergencias. Las dosis son de referencia: verificar siempre en ficha técnica.</li>
     <li><b>Bloque 7</b> (reparaciones): arreglos provisionales para salir del paso. Cuando vuelva la normalidad, el arreglo definitivo lo hace un profesional, sobre todo en gas y electricidad.</li>
   </ol>
@@ -201,7 +190,7 @@ footer li{margin-bottom:3px}
   <ol>
     <li><b>Luz:</b> frontal o linterna, siempre en un sitio fijo que toda la familia conozca.</li>
     <li><b>¿Es general?</b> Mira el alumbrado público y las casas vecinas. Si solo falla tu casa, revisa el cuadro: diferencial o IGA saltado.</li>
-    <li><b>Agua:</b> el depósito del sótano es tu reserva principal (ver Ficha 02).
+    <li><b>Agua:</b> si la vivienda tiene depósito o aljibe, es la reserva principal (ver Ficha 02).
       <ul>
         <li>Si la casa toma el agua del depósito con una <b>bomba</b>, sin luz los grifos dejarán de dar agua. Tendrás que sacarla por la llave de vaciado o por la boca de registro.</li>
         <li>Si el depósito se llena desde la red con una boya, <b>cierra su llave de llenado</b> en cuanto la red pierda presión o haya aviso de agua no potable. Así no se mezcla agua dudosa con tu reserva.</li>
@@ -245,7 +234,7 @@ footer li{margin-bottom:3px}
   <h3>Cuánta agua tienes (rellenar)</h3>
   <div class="tw"><table>
     <tr><th>Fuente</th><th>Litros</th><th>Calidad / uso</th></tr>
-    <tr><td>Depósito del sótano</td><td>≈ 500</td><td>Potable si venía de la red y está bien cerrado. Clorar si lleva más de 3-5 días parado o hay dudas</td></tr>
+    <tr><td>Depósito o aljibe</td><td><span class="rellenar"></span></td><td>Potable si venía de la red y está bien cerrado. Medir el cloro si lleva días parado o hay dudas</td></tr>
     <tr><td>Termo eléctrico</td><td><span class="rellenar"></span></td><td>Potable si la red lo era. No es estéril; puede traer sedimentos (dejar reposar)</td></tr>
     <tr><td>Agua embotellada</td><td><span class="rellenar"></span></td><td>La mejor. Rotarla cada año</td></tr>
     <tr><td>Cisternas de inodoro (≈ 6 L cada una)</td><td><span class="rellenar"></span></td><td>Si no tiene pastillas químicas: potabilizar (Ficha 03). Si las tiene: solo para la cisterna</td></tr>
@@ -280,11 +269,23 @@ footer li{margin-bottom:3px}
     <li>Vuelve a cerrar la tapa siempre. El depósito abierto atrae insectos y suciedad.</li>
     <li>Nunca te metas dentro de un depósito.</li>
   </ol>
-  <h3>Clorar el depósito completo (si lleva días parado o hay dudas)</h3>
+  <h3>Mantener el cloro del depósito (agua que venía de la red)</h3>
+  <ul>
+    <li><b>Mide primero</b> con tiras de cloro libre. Entre 0,2 y 1 mg/L: no añadas nada.</li>
+    <li>Por debajo de 0,2 mg/L: sube solo 1 mg/L. Para 500 L son <b>10 ml</b> de lejía de 50 g/L, <b>12,5 ml</b> de 40 g/L o <b>14 ml</b> de 35 g/L. Mezcla, espera 30 minutos y vuelve a medir.</li>
+  </ul>
+  <h3>Desinfectar un depósito de agua dudosa (dosis de choque, 5 mg/L)</h3>
   <ul>
     <li><b>500 L</b>: 50 ml de lejía de 50 g/L, o 62 ml de 40 g/L, o 71 ml de 35 g/L.</li>
     <li>Remueve o deja que la entrada de agua lo mezcle. Espera 30 minutos.</li>
-    <li>Debe oler <b>ligeramente</b> a cloro. Si tienes tiras de cloro libre (de piscina), lo correcto es 0,2-1 mg/L antes de beber.</li>
+    <li>Mide a los 30 minutos: debe quedar <b>al menos 0,5 mg/L</b> y nunca más de 5 mg/L (valor máximo de la OMS). Para consumo continuado, déjala destapada y protegida unas horas hasta bajar a ≈ 1 mg/L o menos.</li>
+    <li>Si después de 30 minutos queda por debajo de 0,5 mg/L, el agua está gastando el cloro: clarifícala y repite la dosis.</li>
+  </ul>
+  <h3>Flúor: un problema propio de Tenerife</h3>
+  <ul>
+    <li>El agua de varios municipios, sobre todo del norte y noroeste, tiene exceso natural de fluoruro. Afecta más a los menores de 8 años.</li>
+    <li><b>Ni el cloro ni hervir lo eliminan; hervir lo concentra.</b> Lo reduce la ósmosis inversa.</li>
+    <li>Consulta las restricciones de tu ayuntamiento. Si las hay, reserva agua embotellada para los niños y no cuentes el depósito como agua de beber para ellos.</li>
   </ul>
   <h3>Vaciar el termo</h3>
   <ol>
@@ -359,6 +360,7 @@ footer li{margin-bottom:3px}
     <li>Añade la dosis, agita o remueve y espera <b>30 minutos</b> a la sombra (60 si el agua está fría).</li>
     <li>Debe oler <b>ligeramente</b> a cloro. Si no huele, repite la dosis y espera 15 minutos más.</li>
     <li>Si la etiqueta de tu lejía da una dosis para agua de bebida, <b>sigue la etiqueta</b>.</li>
+    <li>El cloro no es fiable contra algunos parásitos (<i>Cryptosporidium</i>). Si el agua puede llevar heces de ganado, <b>filtra por membrana o hierve</b>.</li>
   </ol>
   <h3>Alternativas</h3>
   <ul>
@@ -384,7 +386,7 @@ footer li{margin-bottom:3px}
   <div class="golden-rule">REGLA DE ORO: es el último recurso, después de tu reserva y del reparto oficial (camiones cisterna, puntos de distribución). Toda agua captada fuera se clarifica y se desinfecta (Ficha 03).</div>
   <h3>1 · Lluvia (la más rentable)</h3>
   <ul>
-    <li><b>1 mm de lluvia = 1 litro por m².</b> La terraza de 25 m² con una lona limpia recoge unos 25 L por cada mm de lluvia.</li>
+    <li><b>1 mm de lluvia = 1 litro por m².</b> Una terraza de 20 m² con una lona limpia recoge unos 20 L por cada mm de lluvia.</li>
     <li>Desecha los primeros 10-15 minutos de cada lluvia: lavan el tejado de polvo, excrementos de aves y calima.</li>
     <li>Lluvia con calima intensa o sobre ceniza volcánica: solo para limpiar.</li>
   </ul>
@@ -423,7 +425,7 @@ footer li{margin-bottom:3px}
     <span class="ficha-title">Saneamiento sin agua corriente</span>
     <span class="ficha-time">DESDE EL DÍA 1</span>
   </div>
-  <div class="golden-rule">REGLA DE ORO: las heces mal gestionadas causan diarreas en 48-72 h, y la diarrea gasta tu reserva de agua. Separar, cubrir, sellar y lavarse las manos siempre.</div>
+  <div class="golden-rule">REGLA DE ORO: las heces mal gestionadas pueden provocar brotes de diarrea en pocos días, y la diarrea gasta tu reserva de agua. Separar, cubrir, sellar y lavarse las manos siempre.</div>
   <h3>Caso A · El alcantarillado funciona, pero no sale agua del grifo</h3>
   <ul>
     <li>Tira de la cisterna echando de golpe un cubo de 6-8 L de agua no potable directamente en la taza. Usa aguas grises (de fregar o lavarse).</li>
@@ -436,7 +438,7 @@ footer li{margin-bottom:3px}
     <li><b>Separa la orina</b> en un recipiente aparte: reduce mucho el olor y el volumen. Diluida, puede verterse en tierra lejos de pozos.</li>
     <li>Cierra la bolsa cuando esté a 2/3, con doble nudo, y guárdala en un contenedor cerrado, fuera de casa y a la sombra, hasta que haya recogida.</li>
   </ol>
-  <h3>Riesgo específico: tu sótano</h3>
+  <h3>Riesgo específico: viviendas con sótano</h3>
   <ul>
     <li>Sin electricidad, las estaciones de bombeo de aguas residuales pueden pararse. Las aguas negras pueden <b>retornar por los desagües más bajos</b>, es decir, los del sótano.</li>
     <li>Tapa los sumideros y desagües del sótano con un tapón o una bolsa llena de arena o de agua. Si notas burbujeo u olor en los desagües, deja de descargar.</li>
@@ -466,7 +468,7 @@ footer li{margin-bottom:3px}
   </div>
   <div class="golden-rule">REGLA DE ORO: la electricidad escasa se reserva para luz, información y comunicación. La comida se gestiona por tiempo, no por enchufe.</div>
 
-  <h3><span class="version">Versión A</span>Sin estación de energía (situación actual)</h3>
+  <h3><span class="version">Versión A</span>Sin estación de energía</h3>
   <ul>
     <li><b>Kit mínimo:</b> frontal por persona, 2-3 baterías externas (powerbank) de 20.000 mAh, radio FM/DAB+ a pilas o dinamo, lámparas LED recargables y pilas de repuesto (las de litio aguantan años almacenadas).</li>
     <li><b>Cuánto da un powerbank:</b> Wh = mAh × 3,7 ÷ 1.000. Uno de 20.000 mAh son unos 74 Wh, lo que equivale a unas 3-4 cargas reales de móvil.</li>
@@ -478,14 +480,15 @@ footer li{margin-bottom:3px}
   <div class="tw"><table>
     <tr><th>Tiempo desde el corte</th><th>Acción</th></tr>
     <tr><td>0-4 h</td><td>Nevera cerrada. No abrir.</td></tr>
-    <tr><td>4-24 h</td><td>Consumir primero lo más delicado de la nevera: carne y pescado frescos, lácteos y sobras. Lo que haya pasado más de 2 h por encima de 4 °C, se tira.</td></tr>
+    <tr><td>Antes de las 4 h</td><td>Si el corte va para largo, cocinar y comer lo más delicado, o pasarlo a una nevera portátil con hielo a 4 °C o menos.</td></tr>
+    <tr><td><b>Más de 4 h sin frío</b></td><td><b>Tirar</b> carne, pescado, huevos, leche, sobras y fruta o verdura cortada. Cocinarlos no los hace seguros. No los pruebes para comprobarlo.</td></tr>
     <tr><td>24-48 h</td><td>Congelador lleno y sin abrir: aún congelado. Si un alimento conserva cristales de hielo, puede volver a congelarse.</td></tr>
     <tr><td>&gt; 48 h</td><td>Cocinar o desechar lo descongelado. Pasar a despensa no perecedera.</td></tr>
   </table></div>
   <small>Un termómetro de nevera (unos pocos euros) elimina las dudas. Medicación que necesita frío: consulta su ficha técnica. Muchas insulinas en uso aguantan semanas a temperatura ambiente, pero depende del producto.</small>
 
   <h3><span class="version">Versión B</span>Con estación de ≈ 3 kWh y 2 paneles de 200 W</h3>
-  <p>Cálculo con una estación de unos 3.000 Wh (por ejemplo, la Bluetti Elite 300, de 3.014 Wh y 2.400 W de salida). Con otra capacidad, usa la calculadora.</p>
+  <p>Ejemplo con una estación de 3.014 Wh y 2.400 W de salida. Con otra capacidad, usa la calculadora.</p>
   <div class="tw"><table>
     <tr><th>Equipo indispensable</th><th>Consumo diario aproximado</th><th>Cómo usarlo</th></tr>
     <tr><td>Nevera combi A++</td><td>600-1.000 Wh (más en verano)</td><td>Conectada <b>de forma continua</b>: su termostato ya hace los ciclos. Limitarla a pocas horas la deja por encima de 4 °C.</td></tr>
@@ -550,7 +553,7 @@ footer li{margin-bottom:3px}
   <div class="tw"><table>
     <tr><th>Sistema</th><th>Frecuencia / canal</th><th>Uso y límites</th></tr>
     <tr><td><b>PMR446</b> (sin licencia, 0,5 W)</td><td>Canal 7, subtono 7 (446,08125 MHz / CTCSS 85,4 Hz)</td><td>Convención de socorro en montaña en España. Para la familia, elige un canal propio y anótalo en la Hoja. Alcance realista: 0,5-2 km en ciudad y bastante más desde un alto con vista despejada.</td></tr>
-    <tr><td><b>Radioaficionado 2 m</b></td><td>145,500 MHz FM (llamada en símplex)</td><td><b>Transmitir exige licencia.</b> Escuchar es libre. Repetidores de Tenerife: <span class="rellenar"></span> (consultar a la asociación local de radioaficionados; no los he podido verificar).</td></tr>
+    <tr><td><b>Radioaficionado 2 m</b></td><td>145,500 MHz FM (llamada en símplex)</td><td><b>Transmitir exige licencia.</b> Escuchar es libre. Repetidores de Tenerife: <span class="rellenar"></span> (dato sin verificar: consultar a la asociación local de radioaficionados).</td></tr>
     <tr><td><b>VHF marina</b></td><td>Canal 16 (156,800 MHz)</td><td>Escucha libre. Transmitir solo con titulación o en peligro real e inminente.</td></tr>
   </table></div>
   <h3>Disciplina de uso</h3>
@@ -597,7 +600,7 @@ footer li{margin-bottom:3px}
     <tr><td>5 cm</td><td>≈ 35-65 kg/m²</td><td>≈ 50-100 kg/m²</td><td><b>Alto</b> en cubiertas ligeras. Retirar antes de que llueva.</td></tr>
     <tr><td>≥ 10 cm</td><td>≥ 70 kg/m²</td><td>≥ 100-200 kg/m²</td><td><b>Posible colapso</b> incluso en cubiertas convencionales.</td></tr>
   </table></div>
-  <small>Una cubierta no transitable suele calcularse para unos 100 kg/m² de sobrecarga de uso. Retira la ceniza con pala de plástico, humedeciéndola un poco para que no levante polvo. Tapa los bajantes mientras barres para que no fragüe en las tuberías, y destápalos al terminar. No subas a tejados inclinados sin seguridad: hay más muertes por caídas limpiando tejados que por el propio peso de la ceniza.</small>
+  <small>Una cubierta no transitable suele calcularse para unos 100 kg/m² de sobrecarga de uso. Retira la ceniza con pala de plástico, humedeciéndola un poco para que no levante polvo. Tapa los bajantes mientras barres para que no fragüe en las tuberías, y destápalos al terminar. No subas a tejados inclinados sin seguridad: las caídas al limpiar tejados son una causa conocida de muerte tras las erupciones.</small>
   <h3>Motores y paneles solares</h3>
   <ul>
     <li><b>Prefiltro de motor:</b> espuma fina ligeramente aceitada sobre la toma de aire, sujeta con una media de nailon. Sacúdela a menudo y adelanta los cambios de aceite y de filtro.</li>
@@ -646,7 +649,7 @@ footer li{margin-bottom:3px}
   <ul>
     <li>El agua de inundación está contaminada: guantes, botas y nada de contacto con heridas abiertas.</li>
     <li>No conectes nada que se haya mojado hasta que lo revise un electricista.</li>
-    <li>Depósito del sótano inundado: no potable hasta vaciarlo, limpiarlo y desinfectarlo.</li>
+    <li>Depósito inundado: no potable hasta vaciarlo, limpiarlo y desinfectarlo.</li>
     <li>Superficies: limpiar y después desinfectar con lejía al 0,1 % (20 ml por litro).</li>
   </ul>
 </section>
@@ -676,6 +679,42 @@ footer li{margin-bottom:3px}
     <li>Beber sin esperar a tener sed. Esto aumenta el consumo de agua de la Ficha 02.</li>
     <li>Vigila a niños y mayores. Nunca dejes a nadie ni a ningún animal dentro de un coche.</li>
   </ul>
+</section>
+
+<section class="ficha" id="F11">
+  <div class="ficha-header">
+    <span class="ficha-id">B1-F11</span>
+    <span class="ficha-title">Erupción volcánica en Tenerife</span>
+    <span class="ficha-time">HORAS - SEMANAS</span>
+  </div>
+  <div class="golden-rule">REGLA DE ORO: en semáforo amarillo se prepara la casa y el coche; en naranja, si las autoridades lo indican, se sale; en rojo ya hay que estar fuera. Salir pronto es la única protección frente a la lava, los piroclastos y los gases.</div>
+  <h3>Semáforo volcánico (PEVOLCA)</h3>
+  <div class="tw"><table>
+    <tr><th>Color</th><th>Significa</th><th>Qué hacer</th></tr>
+    <tr><td><b>Verde</b></td><td>Prealerta. Vida normal</td><td>Tener plan, mochilas y destino decididos.</td></tr>
+    <tr><td><b>Amarillo</b></td><td>Alerta</td><td>Seguir los comunicados. Depósito del coche lleno, mochilas y documentos junto a la puerta, medicación preparada, destino confirmado. Adelantar la salida de quien tenga movilidad reducida, bebés o enfermos.</td></tr>
+    <tr><td><b>Naranja</b></td><td>Alerta máxima</td><td>Evacuación preventiva cuando lo indiquen las autoridades. No esperar a verlo.</td></tr>
+    <tr><td><b>Rojo</b></td><td>Emergencia: erupción</td><td>Evacuación obligatoria e inmediata de las zonas de riesgo.</td></tr>
+  </table></div>
+  <h3>¿Vivo en zona de amenaza?</h3>
+  <ul>
+    <li>El plan insular (PAIV) sitúa la amenaza alta o muy alta en siete municipios del oeste: <b>Icod de los Vinos, Garachico, El Tanque, Santiago del Teide, Guía de Isora, La Guancha y San Juan de la Rambla</b>. Consulta tu zona concreta y tu punto de encuentro en el ayuntamiento.</li>
+    <li>El color puede ser distinto según la zona de la isla, y puede cambiar en horas. En el simulacro de Garachico de 2025, entre la alerta y la erupción simulada pasó una hora.</li>
+    <li>Aunque vivas lejos, cuenta con ceniza (Ficha 08), carreteras cortadas y aeropuertos cerrados.</li>
+  </ul>
+  <h3>Si hay que salir</h3>
+  <ol>
+    <li>Cierra gas, agua y luz solo si da tiempo. Cierra puertas y ventanas.</li>
+    <li>Mochilas, medicación, documentos, móvil y mascotas. FFP2, gafas y manga larga si cae ceniza.</li>
+    <li>Usa la ruta indicada. <b>No bajes por barrancos</b> ni pares en zonas bajas: ahí se acumulan los gases.</li>
+    <li>Ve al punto de encuentro o a tu destino y comunica dónde estáis.</li>
+  </ol>
+  <div class="danger-box"><strong>Nunca</strong>
+    <ol>
+      <li>Acercarse a mirar: gases, proyecciones y rotura de coladas.</li>
+      <li>Volver a la zona evacuada sin autorización. Tras la erupción, el CO₂ puede quedar meses en sótanos y garajes.</li>
+    </ol>
+  </div>
 </section>
 
 <!-- ============ HOJA FAMILIAR ============ -->
@@ -831,7 +870,7 @@ footer li{margin-bottom:3px}
     <span class="ficha-time">SEGÚN CASO</span>
   </div>
   <div class="golden-rule">REGLA DE ORO: controla primero el sangrado, lava después con mucha agua, y cierra solo lo que esté limpio. Una herida sucia que se cierra se infecta; abierta y bien curada, cicatriza.</div>
-  <h3>1 · Hemorragia</h3>
+  <h3 id="HEM">1 · Hemorragia</h3>
   <ul>
     <li><b>Presión directa</b> firme durante 10 minutos, sin levantar para mirar.</li>
     <li>Herida profunda en axila o ingle: taponarla con gasa y presionar.</li>
@@ -859,9 +898,10 @@ footer li{margin-bottom:3px}
     <li>Cambiarlo cada día y siempre que se moje.</li>
     <li><b>Miel:</b> la de grado médico está esterilizada y es útil en heridas y quemaduras. La miel cruda, solo como último recurso: nunca en heridas profundas ni en menores de 1 año (puede llevar esporas de <i>Clostridium</i>).</li>
   </ul>
-  <h3>6 · Quemaduras</h3>
+  <h3 id="QUE">6 · Quemaduras</h3>
   <ul>
     <li><b>Enfriar con agua a temperatura ambiente</b> (15-25 °C) durante 20 minutos. Sirve hasta 3 h después de la quemadura.</li>
+    <li>Enfría la quemadura y abriga al resto del cuerpo. En niños pequeños o quemaduras extensas, para si tirita o se enfría.</li>
     <li>Quitar anillos y pulseras antes de que se hinche. Cubrir con film transparente sin apretar.</li>
     <li>No usar hielo, pasta de dientes, aceite ni mantequilla. No reventar las ampollas.</li>
     <li><b>Buscar asistencia por cualquier vía</b> si la quemadura es extensa o afecta a la cara, las manos, los genitales o todo el contorno de un miembro, si es en un niño, o si fue por electricidad o productos químicos.</li>
@@ -879,7 +919,7 @@ footer li{margin-bottom:3px}
   <div class="ficha-header">
     <span class="ficha-id">B2-F04</span>
     <span class="ficha-title">Esterilización con olla a presión</span>
-    <span class="ficha-time">60 - 90 MIN</span>
+    <span class="ficha-time">1 - 2,5 H</span>
   </div>
   <div class="golden-rule">REGLA DE ORO: hervir desinfecta, pero no mata las esporas de tétanos ni de gangrena. Para eso hace falta vapor a presión, sin aire dentro y durante el tiempo suficiente. Y nada se esteriliza si antes no se ha limpiado.</div>
   <h3>Antes de empezar: conoce tu olla</h3>
@@ -894,7 +934,7 @@ footer li{margin-bottom:3px}
     <li><b>Cargar:</b> el agua mínima que indique el fabricante (normalmente 2-3 dedos). Pon una rejilla o cestillo para que nada toque el agua, y no llenes más de 2/3 de la olla.</li>
     <li><b>Purgar el aire:</b> calienta con la válvula en posición de escape (o sin el peso) hasta que salga vapor continuo durante <b>5 minutos</b>. Después cierra o presuriza. El aire atrapado hace bajar la temperatura real.</li>
     <li><b>Tiempo</b>, desde que la válvula suelta vapor de forma continua y con el fuego mantenido:
-      <ul><li><b>30 minutos</b> si la olla trabaja a ≈ 1 bar.</li><li><b>45 minutos</b> si trabaja a 0,6-0,8 bar.</li></ul></li>
+      <ul><li><b>30 minutos</b> si la olla trabaja a ≈ 1 bar.</li><li><b>45 minutos</b> si trabaja a ≈ 0,8 bar (≈ 117 °C).</li><li><b>90 minutos</b> si trabaja a ≈ 0,6 bar (≈ 113 °C). Vigila que no se quede sin agua.</li></ul></li>
     <li><b>Enfriar:</b> apaga el fuego y deja que pierda la presión sola. Nunca la fuerces.</li>
     <li><b>Secar:</b> con la tapa entreabierta 15-20 minutos, o cerca del calor. Un paquete húmedo se recontamina.</li>
     <li><b>Guardar:</b> en una bolsa limpia y cerrada. Úsalo en un máximo de 7 días. Si el paquete se moja o se rompe, vuelve a esterilizarlo.</li>
@@ -986,7 +1026,7 @@ footer li{margin-bottom:3px}
   <div class="golden-rule">REGLA DE ORO: dentro de casa solo se cocina con gas y con ventilación. La leña y el carbón, solo al aire libre, y nunca con alerta por riesgo de incendio. Lo que más combustible ahorra no es la estufa, es la olla tapada y la caja de retención de calor.</div>
   <h3>1 · Lo que ya tienes: butano</h3>
   <ul>
-    <li>Una bombona de 12,5 kg da para unas 4-6 semanas de cocina normal, y bastante más con olla a presión y caja de retención.</li>
+    <li>Una bombona de 12,5 kg suele durar varias semanas solo para cocinar. Apunta la fecha en que la pones: ese es tu consumo real.</li>
     <li>Ten dos: una en uso y otra llena. Si el encendido es eléctrico, enciende con un mechero.</li>
     <li><b>Las bombonas no se guardan en el sótano.</b> El butano pesa más que el aire, se acumula abajo y puede explotar. Siempre a nivel de calle o superior, de pie y ventiladas.</li>
   </ul>
@@ -1004,7 +1044,7 @@ footer li{margin-bottom:3px}
     <li>Lleva el guiso a ebullición fuerte, tapado: 5 minutos para arroz o pasta y 10-15 minutos para legumbres remojadas 12 h.</li>
     <li>Métela enseguida en una caja o nevera portátil forrada de mantas, ropa o espuma, sin huecos de aire, y tápala bien.</li>
     <li>Sigue cocinándose sola: arroz en 1-1,5 h y legumbres en 3-4 h.</li>
-    <li>Ahorra un 50-70 % de gas.</li>
+    <li>Ahorra buena parte del gas en guisos largos.</li>
     <li>Si al sacarla no está hecha o está tibia (menos de 60 °C), vuelve a hervirla 5 minutos antes de comer. No dejes la comida cocinada a temperatura tibia más de 2 h.</li>
   </ol>
   <h3>4 · Estufa cohete (solo exterior: terraza o patio)</h3>
@@ -1063,7 +1103,7 @@ footer li{margin-bottom:3px}
   <div class="tw"><table>
     <tr><th>Alimento</th><th>kcal / 100 g</th><th>Duración cerrado</th><th>Nota</th></tr>
     <tr><td>Aceite de oliva</td><td>900</td><td>12-18 meses</td><td>La mayor densidad calórica. En lugar oscuro.</td></tr>
-    <tr><td>Frutos secos y crema de cacahuete</td><td>550-620</td><td>6-12 meses</td><td>Se enrancian; rotar.</td></tr>
+    <tr><td>Frutos secos y crema de cacahuete</td><td>550-620</td><td>6-12 meses</td><td>Se enrancian; rotar. <b>Menores de 5-6 años: nunca enteros</b>, solo molidos o en crema (atragantamiento).</td></tr>
     <tr><td>Leche en polvo</td><td>≈ 500</td><td>1-2 años</td><td>Proteína y calcio, clave para niños.</td></tr>
     <tr><td>Galletas, chocolate</td><td>450-550</td><td>6-12 meses</td><td>Moral y calorías sin cocinar.</td></tr>
     <tr><td>Avena, gofio</td><td>370-380</td><td>6-12 meses</td><td>El gofio no necesita cocción.</td></tr>
@@ -1151,7 +1191,7 @@ footer li{margin-bottom:3px}
     <tr><td><b>Tunera</b> (<i>Opuntia</i>)</td><td>Tunos (fruto, verano) y pencas tiernas peladas, hervidas o asadas.</td><td>Quitar las espinas finas (gloquidios): frotar con trapo grueso o pasar por la llama. Guantes.</td></tr>
     <tr><td><b>Ñamera</b> (<i>Colocasia</i>)</td><td>El ñame (tubérculo), muy calórico.</td><td><b>Crudo es tóxico.</b> Pelar con guantes y hervir 45-60 minutos.</td></tr>
     <tr><td><b>Berros</b></td><td>Hojas y tallos.</td><td>En aguas con ganado pueden transmitir fasciola (parásito hepático): <b>siempre cocidos</b>.</td></tr>
-    <tr><td><b>Verdolaga</b></td><td>Hojas y tallos, crudos o cocidos.</td><td>Muy común en huertas y aceras.</td></tr>
+    <tr><td><b>Verdolaga</b></td><td>Hojas y tallos, crudos o cocidos.</td><td>Se confunde con <b>lechetreznas rastreras</b> (<i>Euphorbia</i>), tóxicas. Al partir el tallo, si sale <b>látex blanco, no se come</b>. No recoger en aceras ni zonas fumigadas.</td></tr>
     <tr><td><b>Vinagrera</b> (<i>Rumex lunaria</i>)</td><td>Hojas tiernas en poca cantidad.</td><td>Rica en oxalatos: con moderación.</td></tr>
     <tr><td><b>Higueras, almendros, castaños</b></td><td>Higos, almendras dulces, castañas (norte).</td><td>Almendras amargas no. Castañas siempre cocidas o asadas.</td></tr>
     <tr><td>Raíz de helecho</td><td>Almidón (tradicional en hambrunas).</td><td><b>Solo en hambruna extrema</b>: contiene un carcinógeno que el lavado no elimina del todo.</td></tr>
@@ -1181,7 +1221,7 @@ footer li{margin-bottom:3px}
   <div class="golden-rule">REGLA DE ORO: un huerto en 25 m² no alimenta a una familia; aporta vitaminas y algo de calorías. Empezarlo durante la crisis significa cosechar a los 3-5 meses, así que lo útil es tener semillas y saber hacerlo antes.</div>
   <h3>Números realistas</h3>
   <ul>
-    <li>Batata en 25 m²: unos 50-60 kg en 4-5 meses, es decir, unas 45.000-50.000 kcal. Equivale a unos 7 días de alimento para 3 personas.</li>
+    <li>Batata en 25 m²: en condiciones favorables, unos 50-60 kg en 4-5 meses (≈ 45.000-50.000 kcal), unos 7-8 días de alimento para 3 personas. Estimación: un huerto novato rinde menos.</li>
     <li>Conclusión: complemento valioso, no sustituto de la despensa.</li>
   </ul>
   <h3>Cultivos más rentables en Tenerife</h3>
@@ -1226,7 +1266,7 @@ footer li{margin-bottom:3px}
   <h3>Mochila de adulto</h3>
   <ul class="check">
     <li>Agua: 2-3 L, más pastillas potabilizadoras o un filtro de membrana pequeño.</li>
-    <li>Comida sin cocinar para 3 días: barritas, frutos secos, latas pequeñas con abrefácil.</li>
+    <li>Comida sin cocinar para 3 días: barritas, frutos secos (no para menores de 5-6 años), latas pequeñas con abrefácil.</li>
     <li>Frontal y pilas de repuesto. Radio FM/DAB+ pequeña.</li>
     <li>Powerbank cargado y cables.</li>
     <li>Botiquín personal y <b>7 días de la medicación crónica</b>, con copia de la receta.</li>
@@ -1317,23 +1357,23 @@ footer li{margin-bottom:3px}
   </ul>
   <h3>Refuerzos baratos (puerta principal y planta calle)</h3>
   <ul class="check">
-    <li>Tornillos largos (≥ 75 mm) en las bisagras y en el cerradero del marco, hasta la obra y no solo la madera. Es lo más barato y lo que más resistencia añade a una patada.</li>
+    <li><b>Tornillos largos en la puerta.</b> Ante una patada suele ceder el marco, no la cerradura, porque sus tornillos miden 2-3 cm. Cambia por tornillos de 75 mm o más los del cerradero (la chapa donde entra el pestillo) y 1-2 de cada bisagra, para que agarren en la obra o el premarco. De uno en uno, para que la puerta no se descuelgue. No sirve en marcos metálicos ni en puertas acorazadas.</li>
     <li>Escudo protector en el bombín y bombín antibumping o antiganzúa.</li>
-    <li>Cerrojo interior adicional en la puerta principal y en la del sótano que comunica con el garaje.</li>
+    <li>Cerrojo interior adicional en la puerta principal y en cualquier puerta que comunique con un garaje.</li>
     <li>Ventanas de planta calle: cierres de seguridad, y persianas con bloqueo anti-elevación.</li>
     <li>Focos solares con sensor de movimiento en las entradas: funcionan sin red eléctrica.</li>
     <li>Cuerda de seguridad o barra para puertas correderas de la terraza.</li>
   </ul>
-  <h3>Tu alarma durante un apagón</h3>
+  <h3>La alarma durante un apagón</h3>
   <ul>
-    <li>La base de Ring Alarm tiene una batería interna de hasta unas 24 h. El teclado y los sensores van con su propia batería.</li>
-    <li>Sin internet ni red móvil, la alarma <b>no te avisará en el móvil</b>. El respaldo de datos móviles requiere suscripción y, de todos modos, la red móvil puede caer.</li>
+    <li>Consulta en el manual cuántas horas aguanta la batería de la central y haz la prueba. Los sensores suelen llevar pila propia.</li>
+    <li>Sin internet ni red móvil, la alarma <b>no te avisará en el móvil</b>. El respaldo por datos móviles puede requerir suscripción y, de todos modos, la red móvil puede caer.</li>
     <li>Una sirena local que suene en casa sigue disuadiendo.</li>
     <li>Las cámaras que dependen de la corriente o del wifi dejan de grabar. Valora alimentarlas desde la estación de energía si la compras.</li>
   </ul>
   <h3>Comunidad</h3>
   <ul>
-    <li>En tu residencial cerrado: un grupo de vecinos con canal PMR acordado, una lista de quién tiene necesidades (mayores, dependientes) y turnos de vigilancia si la situación se alarga.</li>
+    <li>Grupo de vecinos con canal PMR acordado, una lista de quién tiene necesidades (mayores, dependientes) y turnos de vigilancia si la situación se alarga.</li>
     <li>Compartir información y recursos crea más seguridad que cualquier cerradura.</li>
   </ul>
   <div class="danger-box"><strong>Límites legales (España)</strong>
@@ -1401,7 +1441,7 @@ footer li{margin-bottom:3px}
   </ul>
   <h3>Cada año</h3>
   <ul class="check">
-    <li>Limpiar y desinfectar el depósito del sótano.</li>
+    <li>Limpiar y desinfectar el depósito de agua.</li>
     <li>Rotar el agua embotellada.</li>
     <li>Repasar frecuencias FM y la Hoja familiar (teléfonos, colegio, medicación).</li>
     <li>Simulacro familiar: apagón de 24 h en casa sin red, con el manual en la mano.</li>
@@ -1412,12 +1452,52 @@ footer li{margin-bottom:3px}
   <ul><li>Subir el número de versión en <code>sw.js</code> para que el móvil descargue la versión nueva, y volver a imprimir las fichas cambiadas.</li></ul>
 </section>
 
+<section class="ficha" id="B4-F06">
+  <div class="ficha-header">
+    <span class="ficha-id">B4-F06</span>
+    <span class="ficha-title">Incendio en casa y monóxido de carbono</span>
+    <span class="ficha-time">SEGUNDOS</span>
+  </div>
+  <div class="golden-rule">REGLA DE ORO: un incendio doméstico puede ser mortal en pocos minutos. Salir, cerrar la puerta y llamar al 1-1-2 desde fuera. Las cosas no se rescatan.</div>
+  <h3>Hay fuego</h3>
+  <ol>
+    <li>Avisa a todos a gritos. Un adulto coge a los niños pequeños: suelen <b>esconderse</b> bajo la cama o en armarios.</li>
+    <li>Sal <b>agachado</b>, por debajo del humo. Cierra cada puerta al pasar. No uses el ascensor.</li>
+    <li>Antes de abrir una puerta, tócala con el dorso de la mano: si quema, <b>no la abras</b>.</li>
+    <li>Punto de encuentro fuera, contar personas y llamar al 1-1-2. Nadie vuelve a entrar.</li>
+  </ol>
+  <h3>No puedes salir</h3>
+  <ul>
+    <li>Enciérrate en una habitación con ventana a la calle, tapa las rendijas con ropa mojada, asómate y hazte ver. Llama al 1-1-2 y di en qué planta y habitación estás.</li>
+  </ul>
+  <h3>Fuego pequeño</h3>
+  <ul>
+    <li><b>Sartén con aceite:</b> apaga el fuego y tápala con una tapa o manta ignífuga. <b>Nunca agua.</b> No la muevas ni la destapes hasta que se enfríe.</li>
+    <li><b>Aparato eléctrico:</b> corta la luz. Extintor de polvo ABC o CO₂; agua no.</li>
+    <li><b>Extintor:</b> quita el pasador, apunta a la base y barre, con la salida a tu espalda. Dura entre 10 y 20 segundos. Si no se apaga, sal.</li>
+    <li><b>Batería de litio</b> que humea o silba: sal y ventila si puedes hacerlo sin acercarte. Sus gases son tóxicos y puede volver a arder.</li>
+    <li><b>Ropa ardiendo:</b> parar, tirarse al suelo y rodar. Después, agua (B2-F03).</li>
+  </ul>
+  <h3>Monóxido de carbono (CO)</h3>
+  <ul>
+    <li><b>Sospecha:</b> dolor de cabeza, mareo, náuseas o sueño en <b>varias personas a la vez</b>, que mejoran al salir. No huele.</li>
+    <li><b>Actúa:</b> todos fuera al aire libre. Abre ventanas y apaga el aparato solo si te pilla de paso. 1-1-2.</li>
+    <li><b>El pulsioxímetro engaña:</b> puede marcar una saturación normal con una intoxicación grave.</li>
+  </ul>
+  <h3>Preparación (hoy)</h3>
+  <ul>
+    <li>Detector de humo en cada planta y en los dormitorios; detector de CO cerca de cualquier aparato de gas o combustión. Probarlos cada mes.</li>
+    <li>Extintor ABC y manta ignífuga cerca de la salida de la cocina, no junto al fuego.</li>
+    <li>Dos salidas por habitación pensadas y ensayadas, también a oscuras. Llaves siempre en el mismo sitio.</li>
+  </ul>
+</section>
+
 <!-- =================================================== -->
 <!-- ===================== BLOQUE 5 ===================== -->
 <!-- =================================================== -->
 <div class="bloque" id="BLOQUE5">
   <h2>Bloque 5 · Salud familiar</h2>
-  <p>Para quien esté en casa cuando no estéis vosotros.</p>
+  <p>Para cualquier persona de la casa, sin formación sanitaria.</p>
 </div>
 
 <!-- ============ B5-F01 ============ -->
@@ -1428,35 +1508,47 @@ footer li{margin-bottom:3px}
     <span class="ficha-time">SEGUNDOS</span>
   </div>
   <div class="golden-rule">REGLA DE ORO: Proteger, Avisar, Socorrer. Si no responde y no respira con normalidad: llamar al 1-1-2, comprimir el centro del pecho fuerte y rápido, y pedir un DESA.</div>
-  <h3>No responde y no respira normal (RCP)</h3>
-  <div class="tw"><table>
-    <tr><th></th><th>Adulto</th><th>Niño (1 año a pubertad)</th><th>Lactante (&lt; 1 año)</th></tr>
-    <tr><td>Empezar</td><td>30 compresiones</td><td>5 insuflaciones, luego 15 compresiones</td><td>5 insuflaciones (boca a boca-nariz), luego 15 compresiones</td></tr>
-    <tr><td>Dónde y cómo</td><td>Centro del pecho, dos manos, 5-6 cm</td><td>Mitad inferior del esternón, una o dos manos, ⅓ del pecho</td><td>Dos dedos o dos pulgares, ⅓ del pecho</td></tr>
-    <tr><td>Ritmo</td><td colspan="3">100-120 por minuto. 30:2 si no sabes la pauta pediátrica: mejor algo que nada.</td></tr>
-    <tr><td>DESA</td><td colspan="3">Encenderlo en cuanto llegue y seguir lo que dice. Parches pediátricos si los hay; si no, los de adulto (uno delante y otro en la espalda en niños pequeños).</td></tr>
-  </table></div>
-  <h3>Atragantamiento</h3>
+  <h3 id="RCP">No responde y no respira normal (RCP)</h3>
+  <p><b>1-1-2 en manos libres y pedir un DESA.</b> Las boqueadas no son respirar. Ritmo: 100-120 por minuto, dejando que el pecho vuelva a su sitio.</p>
+  <p><b>ADULTO</b></p>
+  <ul>
+    <li>Centro del pecho, dos manos, hundir 5-6 cm.</li>
+    <li><b>30 compresiones y 2 insuflaciones</b>, sin parar. Si no sabes o no puedes insuflar, compresiones continuas.</li>
+  </ul>
+  <p><b>NIÑO (de 1 año a la pubertad)</b></p>
+  <ul>
+    <li><b>Empezar con 5 insuflaciones.</b></li>
+    <li>Mitad inferior del esternón, una o dos manos, hundir ⅓ del pecho (≈ 5 cm).</li>
+    <li><b>15 compresiones y 2 insuflaciones</b>, sin parar. Si solo sabes 30:2, úsala.</li>
+  </ul>
+  <p><b>LACTANTE (menos de 1 año)</b></p>
+  <ul>
+    <li><b>Empezar con 5 insuflaciones</b>, cubriendo boca y nariz.</li>
+    <li><b>Dos pulgares</b> en la mitad inferior del esternón, abrazando el tórax con las manos; hundir ⅓ del pecho (≈ 4 cm). La técnica de dos dedos está retirada desde 2025.</li>
+    <li><b>15 compresiones y 2 insuflaciones</b>, sin parar.</li>
+  </ul>
+  <p><b>DESA:</b> encenderlo en cuanto llegue y seguir sus instrucciones. Parches pediátricos si los hay; si no, los de adulto, uno en el pecho y otro en la espalda en niños pequeños. <b>Solo y sin teléfono:</b> en niños, 1 minuto de RCP antes de ir a por ayuda.</p>
+  <h3 id="ATR">Atragantamiento</h3>
   <ul>
     <li><b>Tose con fuerza:</b> animarle a seguir tosiendo. No golpear.</li>
     <li><b>No puede toser ni hablar:</b> 5 golpes entre los omóplatos y después 5 compresiones abdominales (Heimlich). Alternar hasta que salga.</li>
-    <li><b>Lactante:</b> boca abajo sobre el antebrazo, 5 golpes en la espalda; después boca arriba, 5 compresiones en el pecho con dos dedos. Nunca compresiones abdominales.</li>
+    <li><b>Lactante:</b> boca abajo sobre el antebrazo, 5 golpes en la espalda; después boca arriba, 5 compresiones en el pecho con <b>los dos pulgares</b>, abrazando el tórax. Nunca compresiones abdominales.</li>
     <li>Si queda inconsciente: RCP.</li>
   </ul>
   <h3>Reacción alérgica grave (anafilaxia)</h3>
   <ul>
     <li>Signos: hinchazón de labios o lengua, dificultad para respirar, ronquera, mareo o desmayo tras un alimento, picadura o medicamento.</li>
-    <li><b>Autoinyector de adrenalina en la cara externa del muslo</b>, incluso a través de la ropa. Aguantar 10 segundos.</li>
-    <li>Tumbar con las piernas elevadas, o sentado si le cuesta respirar. Si no mejora en 5-10 minutos y hay un segundo autoinyector, ponerlo.</li>
+    <li><b>Autoinyector de adrenalina en la cara externa del muslo</b>, incluso a través de la ropa. Mantenerlo apretado los segundos que indique el dispositivo.</li>
+    <li>Tumbar con las piernas elevadas, o sentado si le cuesta respirar. Si no mejora <b>a los 5 minutos</b> y hay un segundo autoinyector, ponerlo en el otro muslo. No dejar que se levante.</li>
   </ul>
   <h3>Otras</h3>
   <ul>
-    <li><b>Inconsciente que respira:</b> posición lateral de seguridad y vigilar la respiración.</li>
+    <li><b>Inconsciente que respira:</b> posición lateral de seguridad y vigilar la respiración. No usarla si ha sufrido un traumatismo o da boqueadas (eso es una parada: RCP).</li>
     <li><b>Convulsión:</b> apartar objetos y proteger la cabeza. No meter nada en la boca. Mirar la hora. Si dura más de 5 minutos o se repite, es una emergencia.</li>
     <li><b>Hemorragia:</b> presión directa fuerte durante 10 minutos (B2-F03).</li>
     <li><b>Quemadura:</b> agua a temperatura ambiente 20 minutos (B2-F03).</li>
   </ul>
-  <div class="danger-box"><strong>Preparación</strong> Enseñad a vuestra hija, según su edad, a llamar al 1-1-2, decir la dirección y comprimir el pecho. Un curso de RCP para niños y adolescentes y un simulacro en casa valen más que esta ficha.</div>
+  <div class="danger-box"><strong>Preparación</strong> Enseña a los niños, según su edad, a llamar al 1-1-2, decir la dirección y comprimir el pecho. Un curso de RCP para niños y adolescentes y un simulacro en casa valen más que esta ficha.</div>
 </section>
 
 <!-- ============ B5-F02 ============ -->
@@ -1518,6 +1610,67 @@ footer li{margin-bottom:3px}
   </ul>
 </section>
 
+<section class="ficha" id="B5-F04">
+  <div class="ficha-header">
+    <span class="ficha-id">B5-F04</span>
+    <span class="ficha-title">Urgencias médicas: reconocer y actuar</span>
+    <span class="ficha-time">MINUTOS</span>
+  </div>
+  <div class="golden-rule">REGLA DE ORO: ante la duda, 1-1-2 cuanto antes. En el infarto y el ictus, cada minuto cuenta: apunta la hora de inicio de los síntomas.</div>
+  <div class="tw"><table>
+    <tr><th>Problema</th><th>Cómo reconocerlo</th><th>Qué hacer</th></tr>
+    <tr><td><b>Infarto</b></td><td>Dolor u opresión en el pecho, que puede ir al brazo, la mandíbula o la espalda; sudor frío, falta de aire, náuseas. En mujeres, mayores y diabéticos puede no haber dolor claro.</td><td>1-1-2. Reposo, sentado o semisentado. <b>Adulto no alérgico a la aspirina: 300 mg masticados.</b> No si sangra o si el médico se la ha prohibido. DESA cerca. No conducir.</td></tr>
+    <tr><td><b>Ictus</b></td><td>De golpe: cara torcida, un brazo que cae, habla rara, pérdida de visión o dolor de cabeza brutal.</td><td>1-1-2 y decir «posible ictus» y la <b>hora de inicio</b>. Tumbado de lado si vomita o está somnoliento. <b>Ni comida, ni bebida, ni aspirina.</b></td></tr>
+    <tr><td><b>Crisis de asma</b></td><td>Pitos, ahogo, no puede decir frases completas. Grave: labios azulados, agotamiento o silencio en el pecho.</td><td>Sentado. Ayúdale con <b>su inhalador de rescate y cámara</b>, según su plan. Si no mejora o es grave, 1-1-2.</td></tr>
+    <tr><td><b>Hipoglucemia</b></td><td>Diabético con sudor, temblor, confusión o conducta rara.</td><td>Si traga bien: 15-20 g de glucosa o azúcar. Repetir a los 15 minutos si sigue igual. Inconsciente: <b>nada por la boca</b>, de lado, glucagón si lo hay y 1-1-2.</td></tr>
+    <tr><td><b>Intoxicación</b></td><td>Producto o medicamento ingerido, inhalado o en la piel.</td><td><b>No provocar el vómito</b> ni dar agua, leche o aceite. Toxicología, 24 h: <b>91 562 04 20</b>, con el envase en la mano. Si está mal: 1-1-2.</td></tr>
+    <tr><td><b>Electrocución</b></td><td>Persona en contacto con corriente.</td><td><b>No la toques.</b> Corta la luz. Si no puedes, sepárala con algo seco y no conductor. Alta tensión: no te acerques. RCP si no respira. Siempre valoración médica.</td></tr>
+    <tr><td><b>Ahogamiento</b></td><td>Sacado del agua.</td><td>No entres si no sabes rescatar: lanza algo que flote. Si no respira: <b>5 insuflaciones primero</b> y después RCP.</td></tr>
+    <tr><td><b>Golpe de calor</b></td><td>Piel muy caliente con confusión, convulsión o pérdida de conciencia.</td><td>1-1-2. A la sombra, quitar ropa y <b>enfriar ya</b>: agua fría hasta el cuello con la cabeza sujeta, o mojar y abanicar sin parar. Sin termómetro, 15 minutos o hasta que se recupere.</td></tr>
+    <tr><td><b>Pila de botón tragada</b> (niños)</td><td>Falta una pila; babeo, dolor o rechazo de comida.</td><td><b>Urgencia inmediata aunque esté bien.</b> 1-1-2 o Toxicología. No provocar el vómito.</td></tr>
+  </table></div>
+  <h3>Fiebre: cuándo preocuparse</h3>
+  <ul>
+    <li>Asistencia urgente si hay: menos de 3 meses de edad, manchas rojas o moradas <b>que no desaparecen al estirar la piel</b>, rigidez de nuca, dificultad para respirar, convulsión, mucha somnolencia o decaimiento, o no orina.</li>
+    <li>El antitérmico es para el malestar, no para bajar un número. Dosis por peso según el prospecto.</li>
+  </ul>
+  <h3>Si el 1-1-2 no responde</h3>
+  <ul>
+    <li>Prueba desde otro móvil y otra compañía. Envía a alguien al centro sanitario, parque de bomberos o puesto de policía más cercano. Decide el traslado por tus medios si la espera es peor que el riesgo del viaje.</li>
+  </ul>
+</section>
+
+<section class="ficha" id="B5-F05">
+  <div class="ficha-header">
+    <span class="ficha-id">B5-F05</span>
+    <span class="ficha-title">Parto inminente sin asistencia</span>
+    <span class="ficha-time">MINUTOS</span>
+  </div>
+  <div class="golden-rule">REGLA DE ORO: casi siempre el parto avanza solo. Tu trabajo es calor, limpieza, no tirar de nada y pedir ayuda.</div>
+  <h3>¿Es inminente?</h3>
+  <p>Ganas incontrolables de empujar, contracciones muy seguidas o se ve la cabeza. Si es así, <b>no la muevas</b>: 1-1-2 en manos libres.</p>
+  <h3>Durante</h3>
+  <ol>
+    <li>Cierra ventanas y calienta la habitación. Toallas limpias, agua, jabón y guantes. Que ella elija la postura en la que esté más cómoda.</li>
+    <li>Pon la mano con suavidad sobre la cabeza para que no salga de golpe. <b>No tires</b> del bebé ni metas los dedos.</li>
+    <li>Si trae el cordón alrededor del cuello, pásalo por encima de la cabeza si está flojo.</li>
+    <li>Sujeta al bebé: resbala.</li>
+  </ol>
+  <h3>El bebé</h3>
+  <ol>
+    <li><b>Sécalo</b>, ponlo piel con piel sobre su madre y tapa a los dos, también la cabeza del bebé. No lo laves.</li>
+    <li>Si no llora ni respira: frótale la espalda. Si sigue sin respirar, 5 insuflaciones suaves cubriendo boca y nariz, y sigue las indicaciones del 1-1-2.</li>
+    <li><b>No cortes el cordón</b> si la ayuda va a llegar: no hay prisa. Ponlo al pecho si quiere.</li>
+  </ol>
+  <h3>La madre</h3>
+  <ul>
+    <li>La placenta sale sola, normalmente en menos de una hora. <b>No tires del cordón.</b> Guárdala en una bolsa.</li>
+    <li>Cuando salga, masajea con firmeza el abdomen por debajo del ombligo hasta notar el útero duro.</li>
+    <li><b>Emergencia:</b> empapa más de una compresa en 15 minutos, está pálida, mareada o confusa. Tumbada, abrigada, masaje uterino continuo y traslado urgente.</li>
+  </ul>
+  <div class="danger-box"><strong>Traslado inmediato si puedes</strong> Sale primero un pie, una mano, las nalgas o el cordón; embarazo de menos de 37 semanas; o sangrado abundante antes del parto. Si asoma el cordón: rodillas y pecho en el suelo, con la pelvis en alto, y 1-1-2.</div>
+</section>
+
 <!-- =================================================== -->
 <!-- ===================== BLOQUE 6 ===================== -->
 <!-- =================================================== -->
@@ -1547,7 +1700,7 @@ footer li{margin-bottom:3px}
       </ul>
     </li>
     <li><b>Cuidados de enfermería:</b> cambios posturales cada 2 h, protección de prominencias, higiene oral, control de diuresis (objetivo ≥ 0,5 ml/kg/h en adultos y ≥ 1 ml/kg/h en niños) e ingesta oral si es segura.</li>
-    <li><b>Comunicación:</b> intentar contacto con la CCUS o con un médico por cualquier vía (PMR, radioaficionado, mensajería) con un resumen SBAR y constantes.</li>
+    <li><b>Comunicación:</b> intentar contacto con el 1-1-2 o con un médico por cualquier vía (PMR, radioaficionado, mensajería) con un resumen SBAR y constantes.</li>
   </ol>
   <h3>Hipotermia: siempre</h3>
   <ul>
@@ -1572,9 +1725,9 @@ footer li{margin-bottom:3px}
   <div class="golden-rule">REGLA DE ORO: la hemorragia exanguinante mata antes que la vía aérea. Primero torniquete o taponamiento; después vía aérea.</div>
   <div class="tw"><table>
     <tr><th>Fase</th><th>Actuación</th><th>Improvisación</th></tr>
-    <tr><td><b>M</b> · Hemorragia masiva</td><td>Torniquete alto y apretado ("alto y apretado" si no se ve el origen), anotar la hora. Taponamiento de heridas de unión con gasa hemostática y 3 minutos de presión. Vendaje compresivo.</td><td>Torniquete: tela de 4-5 cm de ancho y una barra rígida como molinete, nunca cordón ni cable. Taponamiento con gasa o tela limpia. Reevaluar el torniquete; si a las 2 h hay control alternativo eficaz y el paciente está estable, plantear conversión.</td></tr>
+    <tr><td><b>M</b> · Hemorragia masiva</td><td>Torniquete alto y apretado ("alto y apretado" si no se ve el origen), anotar la hora. Taponamiento de heridas de unión con gasa hemostática y 3 minutos de presión. Vendaje compresivo.</td><td>Torniquete: tela de 4-5 cm de ancho y una barra rígida como molinete, nunca cordón ni cable. Taponamiento con gasa o tela limpia. Reevaluar cuanto antes y <b>siempre antes de 2 h</b>: convertir a vendaje si no hay shock, se puede vigilar la herida y no es una amputación. Entre 2 y 6 h, solo personal avanzado con vigilancia estrecha. <b>Más de 6 h: no retirar</b> fuera de un hospital.</td></tr>
     <tr><td><b>A</b> · Vía aérea</td><td>Posición lateral o de seguridad, tracción mandibular y cánula nasofaríngea (talla: punta de la nariz al trago; contraindicada si hay sospecha de fractura de base de cráneo). Aspiración.</td><td>Aspirador manual o jeringa de 60 ml con sonda. Paciente consciente que protege su vía aérea: dejarle adoptar la posición que quiera.</td></tr>
-    <tr><td><b>R</b> · Respiración</td><td>Herida torácica abierta: sello ventilado. Sospecha de neumotórax a tensión (trauma torácico, dificultad respiratoria progresiva, hipotensión): descompresión con aguja en el 5.º espacio intercostal en la línea axilar anterior, o en el 2.º espacio en la línea medioclavicular; catéter de 10-14 G y 8 cm, perpendicular, hasta el conector. Máximo 2 intentos.</td><td>Sello: plástico o envoltorio estéril pegado por 3 lados. Si empeora tras el sellado, levantar el sello ("burping").</td></tr>
+    <tr><td><b>R</b> · Respiración</td><td>Herida torácica abierta: sello ventilado. Sospecha de neumotórax a tensión (trauma torácico, dificultad respiratoria progresiva, hipotensión): descompresión con aguja en el 5.º espacio intercostal en la línea axilar anterior, o en el 2.º espacio en la línea medioclavicular; catéter de 10-14 G y 8 cm, perpendicular, hasta el conector; mantener 5-10 s antes de retirar la aguja. Si falla, segundo intento en el otro punto del mismo lado con aguja nueva. En la línea medioclavicular, nunca por dentro de la línea del pezón.</td><td>Sin sello ventilado: sello no ventilado con <b>vigilancia continua</b>. Si aumenta la dificultad respiratoria o cae la tensión, levantarlo para que salga el aire. El apósito improvisado pegado por 3 lados ya no se recomienda. Sin formación ni material: dejar la herida al aire.</td></tr>
     <tr><td><b>C</b> · Circulación</td><td>Signos de shock: pulso radial débil o ausente, alteración mental, relleno capilar &gt; 2 s. Reanimación hipotensiva (B6-F03).</td><td>Sin acceso venoso: vía oral si está consciente y sin lesión abdominal, o subcutánea para la deshidratación (no en el shock).</td></tr>
     <tr><td><b>H</b> · Hipotermia y cabeza</td><td>Prevenir la hipotermia desde el minuto 1. En el TCE, evitar la hipoxia y la hipotensión (B6-F04).</td><td>Manta térmica más mantas por fuera, aislamiento del suelo.</td></tr>
   </table></div>
@@ -1604,7 +1757,7 @@ footer li{margin-bottom:3px}
   </table></div>
   <h3>Vías</h3>
   <ul>
-    <li><b>IV o intraósea</b> (si tenéis material y suero): bolos de 250 ml de cristaloide en hemorragia, reevaluando tras cada uno. Ácido tranexámico 1 g IV en 10 minutos si han pasado menos de 3 h desde el trauma, y 1 g más en 8 h.</li>
+    <li><b>IV o intraósea</b> (si tenéis material y suero): bolos de 250 ml de cristaloide en hemorragia, reevaluando tras cada uno. Ácido tranexámico 1 g IV en 10 minutos si han pasado menos de 3 h desde el trauma, y 1 g más en 8 h (pauta civil clásica). La guía TCCC 2026 usa 2 g IV/IO lentos en dosis única.</li>
     <li><b>Oral:</b> consciente, sin lesión abdominal, sin vómitos incoercibles. Suero oral a sorbos frecuentes (B2-F02).</li>
     <li><b>Subcutánea (hipodermoclisis):</b> deshidratación leve-moderada sin shock. Suero fisiológico 0,9 % por palomilla de 21-25 G en el abdomen, la cara anterior del muslo o la zona subclavicular. 20-125 ml/h, hasta ≈ 1.500 ml por punto en 24 h (máximo ≈ 3 L/día en dos puntos).</li>
   </ul>
@@ -1612,13 +1765,20 @@ footer li{margin-bottom:3px}
   <ul>
     <li>Superficie quemada por la regla de los 9 (palma más dedos del paciente ≈ 1 %). No contar el primer grado.</li>
     <li><b>IV:</b> de 2 a 4 ml/kg × % de superficie en 24 h (empezar por 2 ml en adultos y 3 en niños); la mitad en las primeras 8 h. Titular por diuresis: 0,5 ml/kg/h en adultos y 1 ml/kg/h en niños de menos de 30 kg.</li>
-    <li><b>Oral, sin vía IV:</b> la literatura de atención prolongada la considera factible para quemaduras del 15-40 %. Suero oral a sorbos frecuentes y continuos (hasta 1-2 L/h en adultos con quemaduras extensas), guiado por diuresis y tolerancia. Si vomita, pausa de unos minutos y reanudar.</li>
-    <li>Quemadura circunferencial de tórax o de un miembro con compromiso: escarotomía. Fuera de vuestro ámbito salvo extrema necesidad; prioridad de evacuación.</li>
+    <li><b>Oral, sin vía IV (solo adultos):</b> suero oral con sal y azúcar, nunca agua sola ni bebidas deportivas (hiponatremia grave).
+      <ul>
+        <li>Ritmo inicial, «regla de los 10»: <b>10 ml/h × % de superficie quemada</b> (peso de 40-80 kg). Un 30 % son 300 ml/h. Mínimo 100 ml/h durante 48 h.</li>
+        <li>Ajustar por diuresis: 30-50 ml/h. Sin medirla: pulso radial presente, FC &lt; 140, relleno capilar &lt; 2 s y buen estado mental.</li>
+        <li>Vómitos o distensión: parar y reintentar a las 2 h. No usar con lesión abdominal.</li>
+        <li><b>Más del 40 %, shock u oliguria de 4 h:</b> necesita vía IV. La evidencia de la vía oral es limitada: es un puente, no un tratamiento equivalente.</li>
+        <li><b>Niños:</b> esta pauta no está validada. Suero oral a sorbos y evacuación prioritaria.</li>
+      </ul></li>
+    <li>Quemadura circunferencial de tórax o de un miembro con compromiso: escarotomía. Procedimiento médico-quirúrgico: prioridad de evacuación.</li>
   </ul>
   <h3>Aplastamiento prolongado (rabdomiólisis y síndrome de aplastamiento)</h3>
   <ul>
-    <li>Si es posible, hidratar <b>antes</b> de liberar: IV 1-1,5 L/h. Después, objetivo de diuresis de 200-300 ml/h en adultos.</li>
-    <li><b>Oral sin vía IV:</b> agua con sal y bicarbonato (1 L de agua, ½ cucharadita de sal y ½ de bicarbonato, y azúcar al gusto). <b>Evitar soluciones con potasio</b> (el suero oral OMS lleva potasio) por el riesgo de hiperpotasemia.</li>
+    <li>Si es posible, hidratar <b>antes</b> de liberar (adulto): cristaloide sin potasio IV/IO, bolo inicial de 2 L y seguir a 1 L/h. Después, ajustar a una <b>diuresis de 100-200 ml/h</b>. Si hay hemorragia no controlada, manda la reanimación hipotensiva.</li>
+    <li><b>Oral sin vía IV:</b> agua con sal y bicarbonato (1 L de agua, ½ cucharadita de sal y ½ de bicarbonato, y azúcar al gusto). Preferible sin potasio por el riesgo de hiperpotasemia. Si solo hay suero oral de la OMS (lleva potasio), la guía militar lo admite: mejor eso que agua sola o nada.</li>
     <li>Prohibidos los AINE. Vigilar arritmias, orina oscura y oliguria.</li>
   </ul>
   <h3>Deshidratación pediátrica (diarrea) · OMS</h3>
@@ -1696,7 +1856,7 @@ footer li{margin-bottom:3px}
   <div class="golden-rule">REGLA DE ORO: controlar el foco (drenar, desbridar, retirar el cuerpo extraño) es tan importante como el antibiótico. Y el antibiótico precoz salva vidas en la sepsis.</div>
   <h3>Reconocer la sepsis</h3>
   <ul>
-    <li><b>qSOFA</b> ≥ 2: frecuencia respiratoria ≥ 22, alteración mental, tensión sistólica ≤ 100. Junto con sospecha de foco infeccioso.</li>
+    <li><b>qSOFA</b> ≥ 2: frecuencia respiratoria ≥ 22, alteración mental, tensión sistólica ≤ 100. Junto con sospecha de foco infeccioso. Un qSOFA bajo <b>no descarta</b> sepsis: no usarlo como único cribado.</li>
     <li>Sin laboratorio, también: piel moteada, relleno capilar &gt; 3 s, oliguria, fiebre o hipotermia, y en niños taquicardia y decaimiento.</li>
   </ul>
   <h3>Actuación</h3>
@@ -1724,33 +1884,34 @@ footer li{margin-bottom:3px}
   <h3>Analgesia y antiinflamatorios</h3>
   <div class="tw"><table>
     <tr><th>Fármaco</th><th>Adulto</th><th>Niño</th><th>Precaución</th></tr>
-    <tr><td>Paracetamol VO</td><td>1 g/6-8 h (máx. 4 g/día; 3 g si hepatopatía, alcohol o bajo peso)</td><td>15 mg/kg/6 h (máx. 60-75 mg/kg/día)</td><td>Hepatotoxicidad.</td></tr>
-    <tr><td>Ibuprofeno VO</td><td>400-600 mg/8 h (máx. 2,4 g/día)</td><td>10 mg/kg/8 h (desde los 3 meses)</td><td><b>No</b> en hemorragia activa, aplastamiento, deshidratación ni insuficiencia renal.</td></tr>
-    <tr><td>Metamizol VO</td><td>575 mg/6-8 h</td><td>Según ficha técnica</td><td>Agranulocitosis (rara). Hipotensión si es IV.</td></tr>
+    <tr><td>Paracetamol VO</td><td>1 g/6-8 h (máx. 4 g/día; 3 g si hepatopatía, alcohol o bajo peso)</td><td>15 mg/kg/6 h o 10 mg/kg/4 h (máx. 60 mg/kg/día)</td><td>Hepatotoxicidad.</td></tr>
+    <tr><td>Ibuprofeno VO</td><td>400 mg/6-8 h (máx. 1,2 g/día sin receta; 2,4 g/día con indicación médica). Más de 400 mg por toma no alivia más</td><td>5-10 mg/kg/6-8 h, <b>máx. 30 mg/kg/día</b> (desde los 3 meses)</td><td><b>No</b> en hemorragia activa, aplastamiento, deshidratación ni insuficiencia renal.</td></tr>
+    <tr><td>Metamizol VO</td><td>575 mg/6-8 h (ficha técnica: hasta 6 tomas, máx. 3.450 mg/día). Máximo 7 días</td><td>Cápsulas de 575 mg: no en menores de 15 años</td><td>Agranulocitosis: si aparece fiebre, dolor de garganta o llagas, <b>suspender y hemograma urgente</b>. Contraindicado si la hubo antes. Hipotensión si es IV.</td></tr>
   </table></div>
   <h3>Urgencias</h3>
   <div class="tw"><table>
     <tr><th>Fármaco</th><th>Adulto</th><th>Niño</th><th>Notas</th></tr>
     <tr><td>Adrenalina IM (1 mg/ml) · anafilaxia</td><td>0,5 mg</td><td>0,01 mg/kg (máx. 0,5 mg). Autoinyector de 0,15 mg (15-30 kg) o 0,3 mg (&gt; 30 kg)</td><td>Cara anterolateral del muslo. Repetir cada 5 minutos si no hay respuesta.</td></tr>
-    <tr><td>Salbutamol inhalado con cámara</td><td>4-10 pulsaciones cada 20 min, 3 veces</td><td>2-10 pulsaciones cada 20 min, 3 veces</td><td>Asma o broncoespasmo; también en anafilaxia con broncoespasmo.</td></tr>
-    <tr><td>Prednisona VO</td><td>40-50 mg/día, 5 días</td><td>1-2 mg/kg/día (máx. 40 mg), 3-5 días</td><td>Asma o EPOC agudizada.</td></tr>
+    <tr><td>Salbutamol inhalado con cámara</td><td>4-10 pulsaciones cada 20 min, 3 veces</td><td>Peso ÷ 3 pulsaciones (mín. 5, máx. 10) cada 20 min, 3 veces</td><td>Asma o broncoespasmo; también en anafilaxia con broncoespasmo.</td></tr>
+    <tr><td>Prednisona VO</td><td>40-50 mg/día, 5 días</td><td>1-2 mg/kg/día (máx. 40 mg), 3-5 días</td><td>Asma o EPOC agudizada. Alternativa en niños con asma: dexametasona 0,6 mg/kg (máx. 12 mg), repetible a las 24 h.</td></tr>
     <tr><td>Dexametasona VO · crup</td><td>—</td><td>0,15-0,6 mg/kg, dosis única (máx. 10 mg)</td><td>Laringitis infantil.</td></tr>
     <tr><td>Glucosa oral · hipoglucemia</td><td>15-20 g</td><td>0,3 g/kg</td><td>Repetir a los 15 minutos si glucemia &lt; 70 mg/dl.</td></tr>
-    <tr><td>Glucagón · hipoglucemia sin vía oral</td><td>1 mg IM/SC (o 3 mg intranasal)</td><td>0,5 mg si &lt; 25 kg</td><td>Poca eficacia si hay depleción de glucógeno (alcohol, ayuno).</td></tr>
-    <tr><td>Ondansetrón VO o bucodispersable</td><td>4-8 mg/8 h</td><td>0,15 mg/kg (máx. 4 mg)</td><td>QT largo.</td></tr>
-    <tr><td>Cetirizina VO</td><td>10 mg/24 h</td><td>2-6 años: 2,5 mg/12 h · &gt; 6 años: 5 mg/12 h</td><td>No sustituye a la adrenalina en la anafilaxia.</td></tr>
-    <tr><td>Loperamida VO</td><td>4 mg y después 2 mg tras cada deposición (máx. 16 mg/día)</td><td>No usar en niños pequeños</td><td>No si hay fiebre o sangre en las heces.</td></tr>
-    <tr><td>Lidocaína 1 % local</td><td>Máx. 4,5 mg/kg (7 mg/kg con adrenalina)</td><td>Igual, en mg/kg</td><td>1 % = 10 mg/ml.</td></tr>
+    <tr><td>Glucagón · hipoglucemia sin vía oral</td><td>1 mg IM/SC (o 3 mg intranasal)</td><td>0,5 mg si &lt; 25 kg; 1 mg si ≥ 25 kg. Intranasal 3 mg desde los 4 años</td><td>Poca eficacia si hay depleción de glucógeno (alcohol, ayuno).</td></tr>
+    <tr><td>Ondansetrón VO o bucodispersable</td><td>4-8 mg, 2-3 veces al día</td><td>Dosis única: 8-15 kg, 2 mg; 15-30 kg, 4 mg (≥ 6 meses). Uso fuera de ficha en gastroenteritis</td><td>Contraindicado con QT largo.</td></tr>
+    <tr><td>Cetirizina VO</td><td>10 mg/24 h</td><td>2-6 años: 2,5 mg/12 h · 6-12 años: 5 mg/12 h</td><td>No sustituye a la adrenalina en la anafilaxia.</td></tr>
+    <tr><td>Loperamida VO</td><td>4 mg y después 2 mg tras cada deposición (máx. 12-16 mg/día según el producto), 2 días como máximo</td><td>No en menores de 12 años</td><td>No si hay fiebre o sangre en las heces.</td></tr>
+    <tr><td>Lidocaína 1 % local</td><td>Máx. 4,5 mg/kg <b>y no más de 200 mg</b> (20 ml al 1 %). Con adrenalina, 7 mg/kg y no más de 500 mg</td><td>Máx. 4,5 mg/kg. Con adrenalina, 7 mg/kg (desde 1 año)</td><td>1 % = 10 mg/ml. Aspirar siempre antes de inyectar.</td></tr>
   </table></div>
   <h3>Antibióticos empíricos (cursos de 5-7 días salvo indicación)</h3>
   <div class="tw"><table>
     <tr><th>Foco</th><th>Adulto</th><th>Niño</th><th>Alergia a betalactámicos</th></tr>
     <tr><td>Piel, celulitis, herida infectada</td><td>Cefalexina 500 mg/6 h, o amoxicilina-clavulánico 875/125 mg/8 h</td><td>Cefalexina 25-50 mg/kg/día en 4 dosis</td><td>Clindamicina 300-450 mg/6-8 h (niño: 20-30 mg/kg/día)</td></tr>
-    <tr><td>Mordedura, fractura abierta, herida sucia</td><td>Amoxicilina-clavulánico 875/125 mg/8 h</td><td>Amoxicilina-clavulánico 40-50 mg/kg/día (de amoxicilina) en 3 dosis</td><td>Clindamicina más ciprofloxacino 500 mg/12 h (adulto)</td></tr>
+    <tr><td>Mordedura, fractura abierta, herida sucia</td><td>Amoxicilina-clavulánico 875/125 mg/8 h</td><td>Amoxicilina-clavulánico 4:1, 40-50 mg/kg/día (de amoxicilina) en 3 dosis. Clavulánico: máx. 15 mg/kg/día y 375 mg/día</td><td>Clindamicina más ciprofloxacino 500 mg/12 h (adulto)</td></tr>
     <tr><td>Cistitis no complicada (mujer)</td><td>Fosfomicina 3 g, dosis única</td><td>Según peso y ficha técnica</td><td>—</td></tr>
     <tr><td>Diarrea con fiebre o sangre</td><td>Azitromicina 1 g, dosis única (o 500 mg/día, 3 días)</td><td>Azitromicina 10 mg/kg/día, 3 días</td><td>—</td></tr>
   </table></div>
-  <small>Los antibióticos requieren prescripción. Lo correcto es acordar con vuestro médico un botiquín familiar de viaje o contingencia con receta. Las pautas empíricas deben adaptarse a las resistencias locales.</small>
+  <small><b>Sin contrastar en la revisión de diciembre de 2026</b> (comprobar en ficha técnica antes de usar): cefalexina, clindamicina más ciprofloxacino, fosfomicina y azitromicina para la diarrea. Las demás filas, en el Registro de verificación.</small>
+  <small>Los antibióticos requieren prescripción. Lo correcto es acordar con el médico un botiquín familiar de viaje o contingencia con receta. Las pautas empíricas deben adaptarse a las resistencias locales.</small>
 </section>
 
 <!-- ============ B6-F08 ============ -->
@@ -1770,7 +1931,7 @@ footer li{margin-bottom:3px}
   </ul>
   <h3>Vía aérea y respiración</h3>
   <ul class="check">
-    <li>Cánulas nasofaríngeas (tallas 6, 7 y 8, más pediátrica según la edad de vuestra hija) con lubricante.</li>
+    <li>Cánulas nasofaríngeas (tallas 6, 7 y 8, más tallas pediátricas si hay niños) con lubricante.</li>
     <li>Cánulas de Guedel por tallas. Ambú de adulto y pediátrico con mascarillas.</li>
     <li>Aspirador manual.</li>
   </ul>
@@ -1778,7 +1939,7 @@ footer li{margin-bottom:3px}
   <ul class="check">
     <li>Fonendo, tensiómetro manual con manguitos de adulto y pediátrico, pulsioxímetro con pilas de repuesto.</li>
     <li>Glucómetro con tiras y lancetas, termómetro y linterna de exploración.</li>
-    <li>DESA doméstico (opcional): valoradlo, dada la edad de los familiares cercanos.</li>
+    <li>DESA doméstico (opcional).</li>
   </ul>
   <h3>Heridas y procedimientos</h3>
   <ul class="check">
@@ -1810,7 +1971,7 @@ footer li{margin-bottom:3px}
   <h3>Triaje (START adaptado)</h3>
   <ul>
     <li><b>Verde:</b> camina.</li>
-    <li><b>Negro:</b> no respira tras abrir la vía aérea.</li>
+    <li><b>Negro:</b> no respira tras abrir la vía aérea. <b>En niños</b>, si tiene pulso, dar antes 5 insuflaciones: si respira, rojo.</li>
     <li><b>Rojo:</b> frecuencia respiratoria &gt; 30, relleno capilar &gt; 2 s o pulso radial ausente, o no obedece órdenes.</li>
     <li><b>Amarillo:</b> el resto.</li>
     <li>Intervenciones salvadoras inmediatas durante el triaje: torniquete, apertura de la vía aérea, posición lateral de seguridad.</li>
@@ -1825,7 +1986,7 @@ footer li{margin-bottom:3px}
   </ul>
   <h3>Marco legal (España)</h3>
   <ul>
-    <li>El deber de socorro (art. 195 del Código Penal) obliga a auxiliar si no hay riesgo propio ni de terceros. Como profesionales, actuar dentro de vuestra competencia y formación.</li>
+    <li>El deber de socorro (art. 195 del Código Penal) obliga a auxiliar si no hay riesgo propio ni de terceros. Como profesionales, actuar dentro de la propia competencia y formación.</li>
     <li>Consentimiento verbal cuando sea posible. Documentar siempre: hora, hallazgos, intervenciones y evolución en la Hoja de seguimiento.</li>
     <li>Retirar material o fármacos del trabajo para uso propio es delito, aunque sea "para una emergencia".</li>
     <li>Cuidado del equipo: turnos de descanso, hidratación y una pausa breve tras los casos duros.</li>
@@ -1874,7 +2035,7 @@ footer li{margin-bottom:3px}
     <span class="ficha-title">Kit de herramientas y guía de adhesivos</span>
     <span class="ficha-time">PREPARACIÓN</span>
   </div>
-  <div class="golden-rule">REGLA DE ORO: el 80 % de los arreglos de emergencia se hacen con cinta, bridas, masilla epoxi y un destornillador. Mejor pocas herramientas buenas, juntas en una caja y sabiendo dónde está cada una.</div>
+  <div class="golden-rule">REGLA DE ORO: la mayoría de los arreglos de emergencia se hacen con cinta, bridas, masilla epoxi y un destornillador. Mejor pocas herramientas buenas, juntas en una caja y sabiendo dónde está cada una.</div>
   <h3>Herramientas</h3>
   <ul class="check">
     <li>Destornilladores (plano, estrella y Torx) o un mango con puntas.</li>
@@ -2019,7 +2180,7 @@ footer li{margin-bottom:3px}
   </ol>
   <h3>Puertas y ventanas</h3>
   <ul>
-    <li><b>Tornillo que gira en falso en madera:</b> rellenar el agujero con palillos y cola blanca, cortarlos a ras y volver a atornillar. O poner un tornillo más largo.</li>
+    <li><b>Tornillo que gira en falso en madera:</b> sácalo, llena el agujero de palillos mojados en cola blanca, córtalos a ras, deja secar y vuelve a atornillar: morderá madera nueva. Sin palillos, usa un tornillo algo más grueso o más largo.</li>
     <li><b>Puerta que roza o no cierra:</b> apretar los tornillos de las bisagras. Si cede la de arriba, poner un tornillo largo hasta el marco de obra.</li>
     <li><b>Cerradura dura:</b> grafito en polvo o lubricante seco de teflón (PTFE). No aceite, que atrae el polvo y la ceniza.</li>
     <li><b>Persiana atascada:</b> no forzarla. Revisar si la cinta se ha salido de la polea dentro del cajón.</li>
@@ -2097,25 +2258,52 @@ footer li{margin-bottom:3px}
   </ul>
 </section>
 
+<!-- ============ REGISTRO ============ -->
+<div class="bloque" id="BLOQUE8"><h2>Registro de verificación</h2><p>De dónde sale cada dato crítico y qué queda por contrastar. Revisión: 27 de diciembre de 2026.</p></div>
+<section class="ficha" id="REG">
+  <div class="ficha-header"><span class="ficha-id">REG</span><span class="ficha-title">Datos críticos, fuente y estado</span><span class="ficha-time">REVISAR CADA AÑO</span></div>
+  <div class="golden-rule">«Contrastado» significa comparado con la fuente citada en esa fecha. No significa validado por un comité clínico. Lo que figura como pendiente no debe usarse sin comprobarlo antes.</div>
+  <h3>Contrastado</h3>
+  <div class="tw"><table>
+    <tr><th>Dato</th><th>Fuente</th></tr>
+    <tr><td>RCP y atragantamiento en lactantes: dos pulgares</td><td>ERC y RCUK 2025; AHA 2025</td></tr>
+    <tr><td>Aspirina, anafilaxia (2.ª dosis a los 5 min), hipoglucemia, golpe de calor, ahogamiento, asma, torniquete en primeros auxilios</td><td>RCUK / ERC Primeros auxilios 2025</td></tr>
+    <tr><td>Conversión del torniquete, sello torácico, descompresión, ácido tranexámico</td><td>Guías TCCC, 1 de mayo de 2026</td></tr>
+    <tr><td>Quemados: suero oral, ritmo, diuresis y límites</td><td>JTS, Burn Care CPG, 10 de junio de 2025</td></tr>
+    <tr><td>Aplastamiento: bolo, ritmo y diuresis</td><td>JTS, Crush Syndrome – Prolonged Field Care (CPG 58)</td></tr>
+    <tr><td>Alimentos sin frío: 4 h nevera, 24-48 h congelador</td><td>CDC, FDA y USDA</td></tr>
+    <tr><td>Lejía por litro, 30 min de espera, dosis doble si está turbia, tiempos de ebullición</td><td>EPA y CDC</td></tr>
+    <tr><td>Fluoruro en Tenerife</td><td>Nutrición Hospitalaria 2015; Applied Sciences 2025; ULL</td></tr>
+    <tr><td>Semáforo volcánico y municipios con más amenaza</td><td>Gobierno de Canarias (PEVOLCA); PAIV del Cabildo, según prensa de diciembre de 2026</td></tr>
+    <tr><td>Toxicología 91 562 04 20 y no provocar el vómito</td><td>INTCF (Ministerio de Justicia); SEUP</td></tr>
+    <tr><td>Paracetamol e ibuprofeno (niños)</td><td>AEP Pediamecum; Comunidad de Madrid; fichas técnicas CIMA</td></tr>
+    <tr><td>Metamizol, glucagón, loperamida, lidocaína</td><td>Fichas técnicas CIMA y nota AEMPS 04/2024</td></tr>
+    <tr><td>Adrenalina IM, salbutamol, prednisona y dexametasona en asma (niños)</td><td>SEUP</td></tr>
+    <tr><td>Ondansetrón en gastroenteritis</td><td>Osakidetza (GIDEP) y MSF 2026</td></tr>
+    <tr><td>Amoxicilina-clavulánico</td><td>Guía de Aragón (adultos); Comunidad de Madrid y Pediamecum (niños)</td></tr>
+    <tr><td>Frutos secos enteros: no en menores de 5-6 años</td><td>AEP</td></tr>
+    <tr><td>Recién nacido: secar, piel con piel, no tirar del cordón</td><td>SAMUR-Protección Civil</td></tr>
+    <tr><td>Frecuencias FM de RNE en Tenerife</td><td>Ministerio, listado de emisoras (consultado en octubre de 2026)</td></tr>
+  </table></div>
+  <h3>Pendiente de contrastar con una fuente primaria</h3>
+  <div class="tw"><table>
+    <tr><th>Dato</th><th>Qué hacer</th></tr>
+    <tr><td>Cefalexina, clindamicina con ciprofloxacino, fosfomicina y azitromicina para la diarrea (B6-F07)</td><td>Comprobar en ficha técnica y guía antibiótica local</td></tr>
+    <tr><td>Dexametasona en laringitis, cetirizina, prednisona en adultos, salbutamol en adultos (B6-F07)</td><td>Comprobar en ficha técnica</td></tr>
+    <tr><td>Hipodermoclisis: ritmos y volúmenes (B6-F03)</td><td>Comprobar con protocolo de paliativos o geriatría</td></tr>
+    <tr><td>Dakin: concentraciones y conservación (B2-F02)</td><td>El cálculo de dilución está comprobado; la indicación clínica, no</td></tr>
+    <tr><td>Olla a presión: tiempos (B2-F04)</td><td>Calculados por equivalencia térmica con 121 °C. Confirmar siempre con indicador químico</td></tr>
+    <tr><td>Salazón, secado, conservas y encurtidos (B3-F02)</td><td>Seguir una receta validada antes de guardar cantidades</td></tr>
+    <tr><td>Plantas silvestres (B3-F03)</td><td>Identificarlas en persona con alguien experto. Nunca solo con este texto</td></tr>
+    <tr><td>Rendimiento de huerto, niebla, lluvia y destiladores</td><td>Son estimaciones</td></tr>
+    <tr><td>Repetidores de radioaficionado de Tenerife</td><td>Preguntar a la asociación local</td></tr>
+  </table></div>
+</section>
+
 <footer>
-  <strong>Fuentes y verificación</strong>
-  <ul>
-    <li>Fin de la Onda Media de RNE (30-12-2025) y DAB+ desde Izaña: comunicados de RNE/WorldDAB.</li>
-    <li>Frecuencias FM de RNE en Tenerife: listado oficial de emisoras de RNE en FM (Ministerio, espectro radioeléctrico). Revisar una vez al año.</li>
-    <li>Consumos de agua: estándares humanitarios Esfera.</li>
-    <li>Dosis de cloro: objetivo de unos 5 mg/L, equivalente a la pauta de 2 gotas de lejía de uso doméstico por litro.</li>
-    <li>Suero oral: composición de baja osmolaridad de la OMS y receta casera de 6 cucharaditas de azúcar y ½ de sal por litro.</li>
-    <li>Dakin: diluciones habituales de 0,025-0,5 %; la concentración completa es citotóxica.</li>
-    <li>Jabón: índice de saponificación con NaOH de ≈ 0,135 para oliva y ≈ 0,134 para girasol.</li>
-    <li>Reserva de jabón: estándares humanitarios Esfera.</li>
-    <li>Necesidad energética de planificación: 2.100 kcal/persona/día (estándares Esfera).</li>
-    <li>Ciguatera en Canarias: investigaciones de la ULPGC y la ULL (medregal y mero como especies de mayor impacto).</li>
-    <li>Ring Alarm: especificaciones técnicas del fabricante (batería de la base de hasta 24 h; respaldo móvil con suscripción).</li>
-    <li>Legítima defensa: art. 20.4 del Código Penal (agresión ilegítima, necesidad racional del medio, falta de provocación).</li>
-    <li>Bloque 6: guía TCCC 2024 (descompresión en el 5.º espacio intercostal línea axilar anterior o 2.º espacio línea medioclavicular; máximo 2 intentos), revisión de reanimación en quemados de atención prolongada (JSOM 2019: vía oral factible en quemaduras del 15-40 %), pautas OMS de deshidratación, ERC/AHA de RCP y fichas técnicas de los fármacos. Revisar cada año.</li>
-  </ul>
-  <p>Repasa este manual cada 12 meses: frecuencias, caducidades y rotación de agua, pilas y medicación.</p>
+  <p>Fuentes y estado de cada dato crítico: <a href="#REG">Registro de verificación</a>. Repasa este manual cada 12 meses: guías clínicas, frecuencias, caducidades y rotación de agua, pilas y medicación.</p>
 </footer>
+<a id="arriba" class="no-print" href="#inicio">Inicio</a>
 
 <script>
 /* ===== Tema claro/oscuro (preferencia local, opcional) ===== */
@@ -2224,12 +2412,37 @@ document.querySelectorAll('ul.check').forEach(function(ul,u){
   });
 });
 
+/* ===== Tablas apiladas en el móvil ===== */
+document.querySelectorAll('.ficha:not(.hoja):not(.hs) table').forEach(function(t){
+  var h=[].map.call(t.rows[0].cells,function(c){return c.textContent});
+  if(h.length<3||t.querySelector('[colspan],.rellenar'))return;
+  if(!t.rows[0].querySelector('th')||t.closest('#F03'))return;
+  t.classList.add('ap');
+  [].slice.call(t.rows,1).forEach(function(r){[].forEach.call(r.cells,function(c,i){c.setAttribute('data-l',h[i])})});
+});
+
 /* ===== Buscador ===== */
+var SIN={'B5-F01':'nina nino hija hijo bebe parada cardiaca corazon no respira inconsciente desmayo ahogo se atraganta atragantado alergia picadura avispa abeja convulsion epilepsia desfibrilador dea desa',
+'B5-F04':'nina nino hija hijo bebe dolor de pecho dolor pecho infarto corazon ictus derrame embolia asma ahogo azucar diabetes veneno lejia tragada pastillas electrocucion calambre corriente ahogado piscina insolacion fiebre pila',
+'B5-F05':'embarazo embarazada bebe nacer contracciones','B2-F03':'corte sangre sangra sangrado herida quemado quemarse puntos infeccion','B4-F06':'fuego humo incendio llamas sarten aceite monoxido gas extintor',
+'F01':'luz corte de luz sin luz apagon electricidad','F02':'aljibe sin agua cisterna fluor','F03':'agua potable purificar beber hervir cloro','F05':'bano vater inodoro water heces caca','F06':'nevera congelador placas solares bateria movil',
+'F09':'inundacion riada barranco lluvia temporal borrasca','F11':'volcan teide lava semaforo pevolca','F10':'terremoto temblor ola gigante','B4-F02':'irse salir huir evacuar evacuacion','B4-F03':'ladron robo intruso puerta alarma','B4-F04':'nina nino hijos abuelos discapacidad',
+'B6-F07':'medicinas medicamentos dosis antibiotico','B2-F01':'medicinas medicamentos caducados farmacia'};
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+var IDX=[].map.call(document.querySelectorAll('.ficha'),function(f){return {e:f,t:norm((SIN[f.id]||'')+' '+f.textContent),h:norm((SIN[f.id]||'')+' '+f.querySelector('.ficha-title').textContent)}});
 document.getElementById('buscar').addEventListener('input',function(){
-  var q=this.value.trim().toLowerCase();
-  document.querySelectorAll('.ficha').forEach(function(f){
-    f.style.display=(!q||f.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+  var w=norm(this.value.trim()).split(/\s+/).filter(function(x){return x.length>2||/^\d/.test(x)}), n=0, first=[], out=document.getElementById('nres');
+  IDX.forEach(function(o){
+    var ok=w.every(function(x){return o.t.indexOf(x)>-1}); o.e.style.display=ok?'':'none';
+    if(ok&&w.length){n++; first.push([w.every(function(x){return o.h.indexOf(x)>-1})?0:1,o.e.id,o.e.querySelector('.ficha-title').textContent]);}
   });
+  document.querySelectorAll('.bloque,.intro,nav.rapido,nav.indice').forEach(function(b){b.style.display=w.length?'none':''});
+  out.textContent='';
+  if(!w.length)return;
+  if(!n){out.textContent='Sin resultados. Prueba con una sola palabra.';return;}
+  first.sort(function(a,b){return a[0]-b[0]});
+  out.appendChild(document.createTextNode(n+(n===1?' ficha: ':' fichas: ')));
+  first.slice(0,6).forEach(function(x,i){if(i)out.appendChild(document.createTextNode(' · '));var a=document.createElement('a');a.href='#'+x[1];a.textContent=x[2];out.appendChild(a);});
 });
 
 /* ===== Funcionamiento sin conexión ===== */

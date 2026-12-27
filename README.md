@@ -1,4 +1,4 @@
-# Manual de Contingencia · Tenerife (Bloques 1 a 7)
+# Manual de Contingencia · Tenerife 
 
 Manual operativo de emergencias en fichas. Funciona sin conexión una vez abierto en el móvil y se imprime en A5 para carpeta de anillas.
 
@@ -24,3 +24,6 @@ Cada ficha empieza en página nueva y el margen izquierdo es más ancho para per
 ## Revisión anual
 
 Frecuencias FM, caducidades, rotación de agua, pilas y medicación.
+
+Los datos críticos, su fuente y lo que falta por contrastar están en el Registro de verificación del propio manual.
+Este repositorio es público: no subir nunca datos de la vivienda ni de la familia.
